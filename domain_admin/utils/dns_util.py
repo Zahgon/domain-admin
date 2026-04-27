@@ -14,16 +14,4 @@ def query_domain_cname(domain):
     :param domain:
     :return:
     """
-    lst = []
-
-    query_object = dns.resolver.resolve(
-        qname=domain,
-        rdtype='CNAME',
-        raise_on_no_answer=False
-    )
-
-    for query_item in query_object.response.answer:
-        for item in query_item.items:
-            lst.append(six.text_type(item))
-
-    return lst
+    pass

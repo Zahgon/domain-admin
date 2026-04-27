@@ -13,6 +13,4 @@ def render_template(template, data):
     :param data:
     :return:
     """
-    env = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
-    t = env.get_template(template)
-    return t.render(data)
+    pass

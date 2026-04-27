@@ -44,23 +44,12 @@ class UserModel(BaseModel):
         管理员是否使用系统给定的默认密码
         :return:
         """
-        if self.username != DEFAULT_ADMIN_USERNAME:
-            return False
-        else:
-            return bcrypt_util.check_password(DEFAULT_ADMIN_PASSWORD, self.password)
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass
 
 
 def init_table_data():
-    data = [
-        {
-            'username': ADMIN_USERNAME,
-            'password': bcrypt_util.encode_password(ADMIN_PASSWORD),
-            'role': RoleEnum.ADMIN
-        }
-    ]
-
-    UserModel.insert_many(data).execute()
+    pass

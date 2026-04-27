@@ -54,27 +54,15 @@ class HostModel(BaseModel):
 
     @property
     def host_id(self):
-        return self.id
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     def to_hidden_dict(self):
-        data = model_to_dict(
-            model=self,
-            extra_attrs=[
-                # 'create_time_label',
-                # 'update_time_label',
-                'host_id',
-            ],
-            only=[
-                HostModel.host,
-                HostModel.port,
-            ]
-        )
-        return data
+        pass

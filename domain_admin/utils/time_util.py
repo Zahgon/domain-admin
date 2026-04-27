@@ -35,10 +35,5 @@ def get_diff_days(start_date, end_date):
     :param end_date: [datetime, DateTimeField]
     :return:
     """
-    if start_date and end_date \
-            and isinstance(start_date, datetime) \
-            and isinstance(end_date, datetime):
-        return (end_date - start_date).days
-    else:
-        return 0
+    pass
 

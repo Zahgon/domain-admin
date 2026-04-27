@@ -24,14 +24,7 @@ def get_access_token(appkey, appsecret):
         "expires_in": 7200
     }
     """
-    url = 'https://oapi.dingtalk.com/gettoken'
-    params = {
-        'appkey': appkey,
-        'appsecret': appsecret
-    }
-
-    res = requests.get(url, params=params)
-    return res.json()
+    pass
 
 
 def send_message(access_token, body):
@@ -49,11 +42,4 @@ def send_message(access_token, body):
         "request_id":"4jzllmte0wau"
     }
     """
-    url = 'https://oapi.dingtalk.com/topapi/message/corpconversation/asyncsend_v2'
-
-    params = {
-        'access_token': access_token,
-    }
-
-    res = requests.post(url, params=params, json=body)
-    return res.json()
+    pass

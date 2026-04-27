@@ -76,35 +76,15 @@ def get_cert_type_by_domain_count(cert):
     :param cert:
     :return:
     """
-    # 单个
-    if len(cert.subjectAltName) == 1:
-        domain = cert.subjectAltName[0]
-        if '*' in domain:
-            return CertDomainTypeEnum.Wildcard
-        else:
-            return CertDomainTypeEnum.Single
-
-    # 多个
-    for domain in cert.subjectAltName:
-        if "*" in domain:
-            return CertDomainTypeEnum.Mixed
-
-    return CertDomainTypeEnum.Multiple
+    pass
 
 
 def get_cert_brand(cert):
-    org = cert.issuer.get('O')
-
-    for cert_brand in cert_brands:
-        if cert_brand in org:
-            return cert_brand
+    pass
 
 
 def is_extended_validation(cn):
-    if 'Extended Validation' in cn:
-        return True
-    else:
-        return False
+    pass
 
 
 def get_cert_type_by_verify_type(cert):
@@ -112,25 +92,7 @@ def get_cert_type_by_verify_type(cert):
     :param cert:
     :return:
     """
-
-    org = cert.issuer.get('CN')
-    cert_types = [
-        CertTypeByVerifyWayEnum.OV,
-        CertTypeByVerifyWayEnum.DV,
-        CertTypeByVerifyWayEnum.EV,
-    ]
-
-    for cert_type in cert_types:
-        if cert_type in org:
-            return cert_type
-
-    if is_extended_validation(org):
-        return CertTypeByVerifyWayEnum.EV
-
-    if cert.subject.get('O'):
-        return CertTypeByVerifyWayEnum.OV
-
-    return CertTypeByVerifyWayEnum.DV
+    pass
 
 
 def parse_time(time_str):
@@ -230,11 +192,11 @@ class X509Item(object):
 
     @property
     def totalDays(self):
-        return time_util.get_diff_days(self.notBefore, self.notAfter)
+        pass
 
     @property
     def expireDays(self):
-        return time_util.get_diff_days(datetime.now(), self.notAfter)
+        pass
 
     @property
     def certBrand(self):
@@ -242,7 +204,7 @@ class X509Item(object):
         证书品牌
         :return:
         """
-        return get_cert_brand(self)
+        pass
 
     @property
     def certTypeByDomainCountLabel(self):
@@ -250,7 +212,7 @@ class X509Item(object):
         域名数量
         :return:
         """
-        return certTypeByDomainCountMap.get(self.certTypeByDomainCount)
+        pass
 
     @property
     def certTypeByDomainCount(self):
@@ -258,7 +220,7 @@ class X509Item(object):
         域名数量
         :return:
         """
-        return get_cert_type_by_domain_count(self)
+        pass
 
     @property
     def certTypeByVerifyWay(self):
@@ -266,7 +228,7 @@ class X509Item(object):
         证书类型
         :return:
         """
-        return get_cert_type_by_verify_type(self)
+        pass
 
     @property
     def certTypeByVerifyWayLabel(self):
@@ -274,7 +236,7 @@ class X509Item(object):
         证书类型
         :return:
         """
-        return CertTypeByVerifyWayEnumMap.get(self.certTypeByVerifyWay)
+        pass
 
 
 def dump_certificate_to_text(ssl_cert):
@@ -283,7 +245,7 @@ def dump_certificate_to_text(ssl_cert):
     :param ssl_cert:
     :return: str
     """
-    return OpenSSL.crypto.dump_certificate(OpenSSL.crypto.FILETYPE_TEXT, ssl_cert).decode('utf-8')
+    pass
 
 
 def dump_certificate_to_pem(ssl_cert):
@@ -292,7 +254,7 @@ def dump_certificate_to_pem(ssl_cert):
     :param ssl_cert:
     :return: str
     """
-    return OpenSSL.crypto.dump_certificate(OpenSSL.crypto.FILETYPE_PEM, ssl_cert).decode('utf-8')
+    pass
 
 
 def parse_cert(ssl_cert):
@@ -301,31 +263,7 @@ def parse_cert(ssl_cert):
     :param ssl_cert:
     :return:
     """
-    item = X509Item()
-
-    issuer = {}
-    for [name, value] in ssl_cert.get_issuer().get_components():
-        issuer[name.decode()] = value.decode()
-
-    item.issuer = issuer
-
-    subject = {}
-    for [name, value] in ssl_cert.get_subject().get_components():
-        subject[name.decode()] = value.decode()
-
-    item.subject = subject
-
-    item.version = ssl_cert.get_version()
-    item.hasExpired = ssl_cert.has_expired()
-    item.notAfter = time_util.parse_time(ssl_cert.get_notAfter().decode())
-    item.notBefore = time_util.parse_time(ssl_cert.get_notBefore().decode())
-    # ref: https://stackoverflow.com/questions/39286805/x-509-certificate-serial-number-to-hex-conversion
-    item.serialNumber = '{0:x}'.format(ssl_cert.get_serial_number()).upper()
-    item.signatureAlgorithm = ssl_cert.get_signature_algorithm().decode()
-
-    item.subjectAltName = get_certificate_san(ssl_cert)
-
-    return item
+    pass
 
 
 def get_certificate_san(x509cert):
@@ -335,20 +273,7 @@ def get_certificate_san(x509cert):
     :param x509cert:
     :return:
     """
-    dns_names = []
-
-    ext_count = x509cert.get_extension_count()
-
-    for i in range(0, ext_count):
-        ext = x509cert.get_extension(i)
-        if 'subjectAltName' in str(ext.get_short_name()):
-            for item in str(ext).split(', '):
-                # add IP Address support
-                if item.startswith('DNS:') or item.startswith('IP Address:'):
-                    key, value = item.split(':')
-                    dns_names.append(value.strip())
-
-    return dns_names
+    pass
 
 
 def parse_public_cert(public_cert):
@@ -357,6 +282,4 @@ def parse_public_cert(public_cert):
     :param public_cert:
     :return:
     """
-    cert = OpenSSL.crypto.load_certificate(OpenSSL.crypto.FILETYPE_PEM, public_cert.encode())
-
-    return parse_cert(cert)
+    pass

@@ -146,25 +146,23 @@ class IssueCertificateModel(BaseModel):
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def start_date(self):
-        if self.start_time and isinstance(self.start_time, datetime):
-            return self.start_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def expire_date(self):
-        if self.expire_time and isinstance(self.expire_time, datetime):
-            return self.expire_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def challenge_url(self):
-        return '/.well-known/acme-challenge/{}'.format(self.token)
+        pass
 
     @property
     def has_ssl_certificate(self):
@@ -172,28 +170,22 @@ class IssueCertificateModel(BaseModel):
         是否有证书文件
         :return:
         """
-        return True if self.ssl_certificate else False
+        pass
 
     @property
     def domains(self):
-        if self.domain_raw:
-            return json.loads(self.domain_raw)
-        else:
-            return []
+        pass
 
     @property
     def domain_validation_urls(self):
-        return []
+        pass
 
         # ["http://" + domain + '/' + URI_ROOT_PATH + '/' + self.token
         # for domain in self.domains]
 
     @property
     def deploy_header(self):
-        if self.deploy_header_raw:
-            return json.loads(self.deploy_header_raw)
-        else:
-            return {}
+        pass
 
     @property
     def can_auto_renew(self):
@@ -201,8 +193,7 @@ class IssueCertificateModel(BaseModel):
         能够选择自动续期
         :return:
         """
-        return self.ssl_deploy_status == DeployStatusEnum.SUCCESS \
-               and self.challenge_deploy_status == DeployStatusEnum.SUCCESS
+        pass
 
     def to_dict(self):
         return model_to_dict(
@@ -218,7 +209,4 @@ class IssueCertificateModel(BaseModel):
 
     @property
     def deploy_params(self):
-        if self.deploy_params_raw:
-            return json.loads(self.deploy_params_raw)
-        else:
-            return {}
+        pass

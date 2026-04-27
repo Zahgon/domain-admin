@@ -30,21 +30,12 @@ app = FlaskApp(
 @app.before_request
 def before_request():
     """跨域请求会出现options，直接返回即可"""
-    if request.method == 'OPTIONS':
-        response = make_response()
-        # 响应的有效时间，单位是【秒】
-        response.headers.set('Access-Control-Max-Age', 60 * 30)
-        return response
-
-    permission.parse_token()
-
-    db.connect(reuse_if_open=True)
+    pass
 
 
 @app.teardown_request
 def teardown_request(exc):
-    if not db.is_closed():
-        db.close()
+    pass
 
 
 @app.get('/')
@@ -53,7 +44,7 @@ def index():
     静态首页
     :return:
     """
-    return send_file('public/index.html')
+    pass
 
 
 @app.get('/m/')
@@ -62,7 +53,7 @@ def mobile():
     移动端首页
     :return:
     """
-    return send_file('public/m/index.html')
+    pass
 
 
 @app.get('/test')
@@ -71,13 +62,13 @@ def app_hello():
     测试页
     :return:
     """
-    return 'hello'
+    pass
 
 
 @app.get('/temp/<path:filename>')
 def temp(filename):
     """临时文件"""
-    return send_file(compat.safe_join(TEMP_DIR, filename))
+    pass
 
 
 def init_app(flask_app):

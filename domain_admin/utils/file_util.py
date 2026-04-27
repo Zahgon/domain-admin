@@ -34,47 +34,20 @@ def get_filename_ext(filename):
     :param filename:
     :return:
     """
-    return filename.split('.')[-1]
+    pass
 
 
 def read_data_from_file(filename):
-    file_type = get_filename_ext(filename)
-
-    if file_type in read_config:
-        return read_config[file_type](filename)
-    else:
-        raise Exception('not support .{}'.format(file_type))
+    pass
 
 
 def write_data_to_file(filename, rows):
-    file_type = get_filename_ext(filename)
-
-    if file_type in write_config:
-        return write_config[file_type](filename, rows)
-    else:
-        raise Exception('not support .{}'.format(file_type))
+    pass
 
 
 def convert_to_export(rows, field_mapping):
-    lst = []
-    for row in rows:
-        data = {}
-        for item in field_mapping:
-            data[item['name']] = row.get(item['field'], '')
-
-        lst.append(data)
-
-    return lst
+    pass
 
 
 def convert_to_import(rows, field_mapping):
-    lst = []
-    for row in rows:
-        data = {
-            item['field']: row.get(item['name'], item.get('default_value', ''))
-            for item in field_mapping
-        }
-
-        lst.append(data)
-
-    return lst
+    pass

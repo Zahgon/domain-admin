@@ -50,51 +50,6 @@ def operation_log_decorator(
 
     def outer_wrapper(func):
         @wraps(func)
-        def wrapper(*args, **kwargs):
-            before = None
-            after = None
-
-            # before
-            if OperationEnum.CREATE == operation_type_id:
-                before = None
-
-            elif OperationEnum.UPDATE == operation_type_id:
-                before = model.get_by_id(request.json[primary_key])
-
-            elif OperationEnum.DELETE == operation_type_id:
-                before = model.get_by_id(request.json[primary_key])
-
-            elif OperationEnum.BATCH_DELETE == operation_type_id:
-                before = list(model.select().where(
-                    model.id.in_(request.json[primary_key])
-                ))
-
-            # execute
-            ret = func(*args, **kwargs)
-
-            # after
-            if OperationEnum.CREATE == operation_type_id:
-                after = model.get_by_id(ret[primary_key])
-
-            if OperationEnum.UPDATE == operation_type_id:
-                after = model.get_by_id(request.json[primary_key])
-
-            if OperationEnum.DELETE == operation_type_id:
-                after = None
-
-            current_user_id = g.user_id
-
-            # 写入log
-            add_operation_log(
-                user_id=current_user_id,
-                table=model._meta.table_name,
-                type_id=operation_type_id,
-                before=before,
-                after=after
-            )
-
-            return ret
-
-        return wrapper
+        pass
 
     return outer_wrapper

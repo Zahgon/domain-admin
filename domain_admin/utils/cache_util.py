@@ -14,11 +14,11 @@ def set_value(key, value, expire=None):
     """
     存，单位：秒s
     """
-    cache.set(key=key, value=value, expire=expire)
+    pass
 
 
 def get_value(key):
     """
     取
     """
-    return cache.get(key=key)
+    pass

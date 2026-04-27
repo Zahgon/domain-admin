@@ -54,22 +54,19 @@ class DeployWebhookModel(BaseModel):
 
     @property
     def deploy_webhook_id(self):
-        return self.id
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def headers(self):
-        if self.header_raw:
-            return json.loads(self.header_raw)
-        else:
-            return {}
+        pass
 
     def to_dict(self):
         data = model_to_dict(

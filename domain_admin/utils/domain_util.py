@@ -56,45 +56,7 @@ def parse_domain_from_csv_file(filename):
     :param filename:
     :return: ParsedDomain
     """
-    with io.open(filename, 'r', encoding='utf-8') as f:
-        # 标题
-        first_line = f.readline()
-        keys = [filed.strip() for filed in first_line.split(',')]
-
-        # 内容字段
-        for line in f.readlines():
-            values = [filed.strip() for filed in line.split(',')]
-            item = dict(zip(keys, values))
-
-            domain = parse_domain(item.get('域名', ''))
-            if ':' in domain:
-                domain, port = domain.split(":")
-            else:
-                # SSL默认端口
-                port = cert_consts.SSL_DEFAULT_PORT
-
-            alias = item.get('备注', '').strip(' -')
-            group_name = item.get('分组', '').strip(' -')
-
-            # SSL端口
-            port = item.get('端口') or port or cert_consts.SSL_DEFAULT_PORT
-
-            # 标签
-            tags = item.get('标签') or None
-            if tags:
-                tags = [tag.strip() for tag in tags.split("、") if tag and tag.strip() and tag.strip() != '-']
-
-            if domain:
-                item = ParsedDomain()
-
-                item.domain = domain
-                item.root_domain = get_root_domain(domain)
-                item.port = int(port)
-                item.alias = alias
-                item.group_name = group_name
-                item.tags = tags
-
-                yield item
+    pass
 
 
 def parse_domain_from_txt_file(filename):
@@ -103,27 +65,7 @@ def parse_domain_from_txt_file(filename):
     :param filename:
     :return: ParsedDomain
     """
-    with io.open(filename, 'r', encoding='utf-8') as f:
-        for line in f.readlines():
-
-            domain = parse_domain(line.strip())
-
-            if ':' in domain:
-                domain, port = domain.split(":")
-            else:
-                # SSL默认端口
-                port = cert_consts.SSL_DEFAULT_PORT
-
-            if domain:
-                item = ParsedDomain()
-
-                item.domain = domain
-                item.root_domain = get_root_domain(domain)
-                item.port = int(port)
-                item.alias = ''
-                item.group_name = ''
-
-                yield item
+    pass
 
 
 def parse_domain_from_file(filename, field_mapping):
@@ -132,36 +74,7 @@ def parse_domain_from_file(filename, field_mapping):
     :param filename:
     :return: ParsedDomain
     """
-    file_type = file_util.get_filename_ext(filename)
-    rows = file_util.read_data_from_file(filename)
-
-    if file_type == 'txt':
-        rows = [
-            {'domain': parse_domain(row.strip())}
-            for row in rows
-        ]
-    else:
-        rows = file_util.convert_to_import(rows, field_mapping)
-
-    for item in rows:
-        domain = parse_domain(item['domain'])
-
-        if ':' in domain:
-            domain, port = domain.split(":")
-        else:
-            # SSL默认端口
-            port = cert_consts.SSL_DEFAULT_PORT
-
-        item['domain'] = domain
-        item['root_domain'] = get_root_domain(domain)
-
-        if not item.get('port'):
-            item['port'] = port
-
-        # 标签
-        item['tags'] = text_util.split_string(item.get('tags_str'))
-
-    return rows
+    pass
 
     # if file_type == 'csv':
     #     return parse_domain_from_csv_file(filename)
@@ -195,8 +108,7 @@ def get_subdomain(domain):
     :param domain: str
     :return: str
     """
-    extract_result = extract_domain(domain)
-    return extract_result.subdomain
+    pass
 
 
 def is_ipv4(ip):
@@ -233,17 +145,7 @@ def verify_cert_common_name(common_name, domain):
     :param domain:
     :return:
     """
-    # logger.debug("%s <=> %s", common_name, domain)
-
-    if '*' in common_name:
-        # 通配符 SSL 证书
-        common_name_root_domain = get_domain_parent(common_name)
-        root_domain = get_domain_parent(domain)
-        return common_name_root_domain == root_domain \
-               or common_name_root_domain == domain
-    else:
-        # 普通证书
-        return common_name == domain
+    pass
 
 
 def get_domain_parent(domain):
@@ -255,15 +157,7 @@ def get_domain_parent(domain):
     www.chinafruitime.com => chinafruitime.com
     blog.www.chinafruitime.com => www.chinafruitime.com
     """
-    if not domain:
-        return ''
-
-    first_dot_index = domain.find('.')
-
-    if first_dot_index < 0:
-        return ''
-
-    return domain[first_dot_index + 1:]
+    pass
 
 
 if __name__ == '__main__':

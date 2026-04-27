@@ -17,33 +17,7 @@ def get_operation_log_list():
     获取操作日志列表
     :return:
     """
-    current_user_id = g.user_id
-
-    page = request.json.get('page', 1)
-    size = request.json.get('size', 10)
-
-    query = LogOperationModel.select()
-
-    total = query.count()
-
-    lst = []
-    if total > 0:
-        rows = query.order_by(
-            LogOperationModel.create_time.desc(),
-            LogOperationModel.id.desc(),
-        ).paginate(page, size)
-
-        lst = [model_to_dict(model=row, extra_attrs=[
-            'type_label',
-            'create_time_label',
-        ]) for row in rows]
-
-        common_service.load_user_name(lst)
-
-    return {
-        'list': lst,
-        'total': total
-    }
+    pass
 
 
 @auth_service.permission(role=RoleEnum.ADMIN)
@@ -52,4 +26,4 @@ def clear_log_operation_list():
     清空日志
     :return:
     """
-    LogOperationModel.truncate_table()
+    pass

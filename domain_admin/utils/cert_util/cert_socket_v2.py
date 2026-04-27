@@ -63,25 +63,7 @@ def get_ssl_cert(domain, host=None, port=443, timeout=3):
     :param timeout: int
     :return: Dict
     """
-    logger.info({
-        'domain': domain,
-        'host': host,
-        'port': port,
-        'timeout': timeout
-    })
-
-    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    sock.settimeout(timeout)
-    sock.connect((host, port))
-
-    ssl_context = ssl.create_default_context()
-
-    # fix: Python2 AttributeError: __exit__
-    wrap_socket = ssl_context.wrap_socket(sock, server_hostname=domain)
-    cert = wrap_socket.getpeercert()
-    wrap_socket.close()
-
-    return cert
+    pass
 
 
 def get_ssl_cert_info(domain, host=None, port=443, timeout=3):
@@ -93,10 +75,7 @@ def get_ssl_cert_info(domain, host=None, port=443, timeout=3):
     :param timeout: int
     :return:
     """
-    cert = get_ssl_cert(domain, host, port, timeout)
-    print(cert)
-
-    return resolve_cert(cert)
+    pass
 
 
 def resolve_cert(cert):
@@ -105,12 +84,7 @@ def resolve_cert(cert):
     :param cert: Dict
     :return:
     """
-    data = {
-        "start_date": time_util.parse_time(cert['notBefore']),
-        "expire_date": time_util.parse_time(cert['notAfter']),
-    }
-
-    return data
+    pass
 
 
 if __name__ == '__main__':

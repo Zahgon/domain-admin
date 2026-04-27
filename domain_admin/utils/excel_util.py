@@ -16,23 +16,7 @@ def read_excel(filename):
     :param filename:
     :return: iterator
     """
-    book = load_workbook(filename)
-    worksheet = book.worksheets[0]
-
-    titles = []
-    row_num = 0
-
-    for row in worksheet.rows:
-        row_num += 1
-
-        if row_num == 1:
-            # 表头
-            titles = [cell.value.strip() for cell in row]
-        else:
-            # 内容
-            yield dict(zip(titles, [cell.value for cell in row]))
-
-    book.close()
+    pass
 
 
 def write_excel(filename, rows):

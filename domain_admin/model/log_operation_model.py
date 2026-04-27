@@ -42,8 +42,8 @@ class LogOperationModel(BaseModel):
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass
 
     @property
     def type_label(self):
-        return OperationEnum.get_label(self.type_id)
+        pass

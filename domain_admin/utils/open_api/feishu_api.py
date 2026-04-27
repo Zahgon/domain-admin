@@ -24,16 +24,7 @@ def get_access_token(app_id, app_secret):
         "expire": 7140
     }
     """
-    url = 'https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal'
-
-    params = {
-        'app_id': app_id,
-        'app_secret': app_secret
-    }
-
-    res = requests.post(url, params=params)
-
-    return res.json()
+    pass
 
 
 def send_message(access_token, body, params):
@@ -46,12 +37,4 @@ def send_message(access_token, body, params):
     :param params: 查询参数 {"receive_id_type":"open_id"}
     :return:
     """
-
-    url = 'https://open.feishu.cn/open-apis/im/v1/messages'
-
-    headers = {
-        'Authorization': 'Bearer ' + access_token
-    }
-
-    res = requests.post(url, params=params, headers=headers, json=body)
-    return res.json()
+    pass

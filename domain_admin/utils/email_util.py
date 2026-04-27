@@ -21,19 +21,7 @@ def get_email_server(mail_host='localhost', mail_port=25):
     :param mail_port: 端口
     :return:
     """
-    # 获取email服务
-    if mail_port == 465:
-        # ssl 465端口
-        server = smtplib.SMTP_SSL(mail_host)
-    elif mail_port == 587:
-        # starttls 587端口
-        server = smtplib.SMTP(mail_host, mail_port)
-        server.starttls()
-    else:
-        # 25端口
-        server = smtplib.SMTP(mail_host, mail_port)
-
-    return server
+    pass
 
 
 def send_email(
@@ -58,29 +46,4 @@ def send_email(
         - html: 富文本
     :return:
     """
-    mail_username = mail_username or DEFAULT_MAIL_USERNAME
-    mail_alias = mail_alias or mail_username
-
-    # 构造邮件
-    message = MIMEText(content, content_type, 'utf-8')
-    # 邮箱昵称、发件人邮箱账号
-    message['Subject'] = Header(subject, 'utf-8')
-    message['From'] = formataddr((mail_alias, mail_username))
-    # bugfix: 显示收件人
-    message['To'] = ','.join(formataddr((mail, mail)) for mail in to_addresses)
-
-    server = get_email_server(mail_host, mail_port)
-
-    # 需要登录，否则匿名
-    if mail_password:
-        server.login(mail_username, mail_password)
-
-    # 发送
-    server.sendmail(
-        from_addr=mail_username,
-        to_addrs=to_addresses,
-        msg=message.as_string()
-    )
-
-    # 退出
-    server.quit()
+    pass

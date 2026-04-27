@@ -11,34 +11,18 @@ def login():
     """
     用户登录
     """
-    username = request.json['username']
-    password = request.json['password']
-
-    token = auth_service.login(username, password)
-
-    return {'token': token}
+    pass
 
 
 def login_by_email():
     """
     邮箱登录
     """
-
-    email = request.json['email']
-    code = request.json['code']
-
-    token = auth_service.login_by_email(email, code)
-
-    return {'token': token}
+    pass
 
 
 def send_code():
     """
     发送验证码
     """
-    email = request.json['email']
-
-    if not config.ENABLED_REGISTER:
-        raise AppException("请联系管理员开放注册")
-
-    auth_service.send_verify_code_async(email)
+    pass

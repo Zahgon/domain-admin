@@ -44,15 +44,7 @@ def deploy_file(host, user, password, content, remote, port=DEFAULT_SSH_PORT):
     :param remote: 远程路径
     :return:
     """
-    logger.info(remote)
-
-    with Connection(
-            host=host,
-            port=port,
-            user=user,
-            connect_kwargs={"password": password}
-    ) as conn:
-        conn.put(six.StringIO(content), remote)
+    pass
 
 
 def run_command(host, user, password, command, port=DEFAULT_SSH_PORT):
@@ -65,18 +57,7 @@ def run_command(host, user, password, command, port=DEFAULT_SSH_PORT):
     :param command: 执行命令
     :return:
     """
-    logger.info(command)
-
-    if command not in allow_commands:
-        raise AppException("命令不被允许，请联系管理员")
-
-    with Connection(
-            host=host,
-            port=port,
-            user=user,
-            connect_kwargs={"password": password}
-    ) as conn:
-        conn.run(command, hide=True)
+    pass
 
 
 def deploy_file_by_key(host, user, private_key, content, remote, port=DEFAULT_SSH_PORT):
@@ -90,15 +71,7 @@ def deploy_file_by_key(host, user, private_key, content, remote, port=DEFAULT_SS
     :param remote: 远程路径
     :return:
     """
-    logger.info(remote)
-
-    with Connection(
-            host=host,
-            port=port,
-            user=user,
-            connect_kwargs={"pkey": _get_paramiko_key(private_key)}
-    ) as conn:
-        conn.put(six.StringIO(content), remote)
+    pass
 
 
 def run_command_by_key(host, user, private_key, command, port=DEFAULT_SSH_PORT):
@@ -111,18 +84,7 @@ def run_command_by_key(host, user, private_key, command, port=DEFAULT_SSH_PORT):
     :param command: 命令
     :return:
     """
-    logger.info(command)
-
-    if command not in allow_commands:
-        raise AppException("命令不被允许，请联系管理员")
-
-    with Connection(
-            host=host,
-            port=port,
-            user=user,
-            connect_kwargs={"pkey": _get_paramiko_key(private_key)}
-    ) as conn:
-        conn.run(command, hide=True)
+    pass
 
 def _get_paramiko_key(raw_key_content):
     """
@@ -130,12 +92,4 @@ def _get_paramiko_key(raw_key_content):
     :param raw_key_content: 原始秘钥内容
     :return: paramiko 秘钥
     """
-    pkey = None
-    for pkey_class in (paramiko.RSAKey, paramiko.DSSKey, paramiko.ECDSAKey, paramiko.Ed25519Key):
-        try:
-            pkey = pkey_class.from_private_key(six.StringIO(raw_key_content))
-            break
-        except paramiko.SSHException as e:
-            pass
-
-    return pkey
+    pass

@@ -75,8 +75,7 @@ class Account:
     @property
     def slug(self) -> str:
         """Short account identification string, useful for UI."""
-        return "{1}@{0} ({2})".format(pyrfc3339.generate(
-            self.meta.creation_dt), self.meta.creation_host, self.id[:4])
+        pass
 
     def __repr__(self) -> str:
         return "<{0}({1}, {2}, {3})>".format(

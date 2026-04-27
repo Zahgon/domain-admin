@@ -48,11 +48,7 @@ def get_timestamp_with_microsecond(datetime_obj):
     :param datetime_obj:
     :return: int
     """
-    if sys.version_info[0] < 3 or sys.version_info[1] < 4:
-        # python version < 3.3
-        return int(time.mktime(datetime_obj.timetuple()) * 1000)
-    else:
-        return int(datetime_obj.timestamp() * 1000)
+    pass
 
 
 def get_datetime():
@@ -60,7 +56,7 @@ def get_datetime():
 
 
 def get_datetime_with_microsecond():
-    return datetime.now().strftime(DATETIME_WITH_MICROSECOND_FORMAT)
+    pass
 
 
 def parse_datetime(datetime_str):
@@ -68,31 +64,23 @@ def parse_datetime(datetime_str):
 
 
 def get_date():
-    return datetime.now().strftime(DATE_FORMAT)
+    pass
 
 
 def format_datetime(date_time):
-    return datetime.strftime(date_time, DATETIME_FORMAT)
+    pass
 
 
 def format_date(date_time):
-    return datetime.strftime(date_time, DATE_FORMAT)
+    pass
 
 
 def format_time(date_time):
-    return datetime.strftime(date_time, TIME_FORMAT)
+    pass
 
 
 def format_datetime_label(date_time):
-    if not isinstance(date_time, datetime):
-        return
-
-    now = datetime.now()
-
-    if now.day == date_time.day:
-        return format_time(date_time)
-    else:
-        return format_date(date_time)
+    pass
 
 
 def microsecond_for_human(value):
@@ -101,40 +89,7 @@ def microsecond_for_human(value):
     :param value:
     :return:
     """
-    if value is None:
-        return
-
-    MICROSECOND = 1
-    SECOND = MICROSECOND * 1000
-    MINUTE = SECOND * 60
-    HOUR = MINUTE * 60
-    DAY = HOUR * 24
-
-    lst = []
-
-    if value >= DAY:
-        days, value = divmod(value, DAY)
-        lst.append(str(days) + 'd')
-
-    if value >= HOUR:
-        hours, value = divmod(value, HOUR)
-        lst.append(str(hours) + 'h')
-
-    if value >= MINUTE:
-        minutes, value = divmod(value, MINUTE)
-        lst.append(str(minutes) + 'm')
-
-    if value >= SECOND:
-        seconds, value = divmod(value, SECOND)
-        lst.append(str(seconds) + 's')
-
-    if value > 0:
-        lst.append(str(value) + 'ms')
-
-    if len(lst) == 0:
-        lst.append('0ms')
-
-    return ' '.join(lst)
+    pass
 
 
 def seconds_for_human(seconds):
@@ -143,7 +98,7 @@ def seconds_for_human(seconds):
     :param seconds:
     :return:
     """
-    return microsecond_for_human(seconds * 1000)
+    pass
 
 
 def time_for_human(time_value):
@@ -159,35 +114,7 @@ def time_for_human(time_value):
     1天前-7天前
     2022-10-09
     """
-    if not time_value:
-        return
-
-    second = 1
-    minute = second * 60
-    hour = minute * 60
-    day = hour * 24
-    day_8 = day * 8
-
-    if isinstance(time_value, datetime):
-        time_value = get_timestamp(time_value)
-
-    if isinstance(time_value, six.text_type):
-        time_value = time.mktime(time.strptime(time_value, DATETIME_FORMAT))
-
-    now_time = time.time()
-
-    duration = now_time - time_value
-
-    if duration < minute:
-        return i18n.translate('刚刚')
-    elif duration < hour:
-        return six.text_type(int(duration / minute)) + i18n.translate('分钟前')
-    elif duration < day:
-        return six.text_type(int(duration / hour)) + i18n.translate('小时前')
-    elif duration < day_8:
-        return six.text_type(int(duration / day)) + i18n.translate('天前')
-    else:
-        return time.strftime(DATE_FORMAT, time.localtime(time_value))
+    pass
 
 
 def get_diff_time(start_date, end_date):
@@ -212,17 +139,12 @@ def get_diff_time_with_microsecond(start_date, end_date):
     :param end_date:
     :return: int
     """
-    if start_date and end_date \
-            and isinstance(start_date, datetime) \
-            and isinstance(end_date, datetime):
-        return get_timestamp_with_microsecond(end_date) - get_timestamp_with_microsecond(start_date)
-    else:
-        return 0
+    pass
 
 
 def is_less_than(source_date, target_date):
     # source_date - target_date < 0
-    return get_diff_time(target_date, source_date) < 0
+    pass
 
 
 def is_greater_than(source_date, target_date):

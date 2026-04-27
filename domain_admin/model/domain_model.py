@@ -84,25 +84,23 @@ class DomainModel(BaseModel):
 
     @property
     def domain_url(self):
-        return 'https://' + self.domain
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.format_datetime_label(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def start_date(self):
-        if self.start_time and isinstance(self.start_time, datetime):
-            return self.start_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def expire_date(self):
-        if self.expire_time and isinstance(self.expire_time, datetime):
-            return self.expire_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def real_time_ssl_total_days(self):
@@ -111,7 +109,7 @@ class DomainModel(BaseModel):
         :return:
         @since v1.3.1
         """
-        return time_util.get_diff_days(self.start_time, self.expire_time)
+        pass
 
     @property
     def real_time_expire_days(self):
@@ -120,7 +118,7 @@ class DomainModel(BaseModel):
         expire_days 是更新数据时所计算的时间，有滞后性
         :return: int
         """
-        return time_util.get_diff_days(datetime.now(), self.expire_time)
+        pass
         # if self.expire_time and isinstance(self.expire_time, datetime):
         #     return (self.expire_time - datetime.now()).days
 
@@ -136,12 +134,7 @@ class DomainModel(BaseModel):
         0 天及其以下 危险
         :return: Optional[bool]
         """
-        if self.real_time_expire_days > 7:
-            return True
-        elif self.real_time_expire_days > 0:
-            return None
-        else:
-            return False
+        pass
 
 
 # 数据导入导出字段关系

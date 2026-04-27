@@ -20,23 +20,7 @@ def default_json_encoder(o):
     :param o:
     :return:
     """
-
-    if isinstance(o, ModelSelect):
-        return list(o.dicts())
-
-    if isinstance(o, Model):
-        return model_to_dict(o)
-
-    if isinstance(o, Iterator):
-        return list(o)
-
-    if isinstance(o, datetime):
-        return o.strftime(DATETIME_FORMAT)
-
-    if isinstance(o, ChallengeBody):
-        return o.to_json()
-
-    return o
+    pass
 
 
 def json_encode(data, default=default_json_encoder, **kwargs):
@@ -51,4 +35,4 @@ def json_encode(data, default=default_json_encoder, **kwargs):
 
 
 def json_dump(obj):
-    return json_encode(obj, ensure_ascii=False, indent=2)
+    pass

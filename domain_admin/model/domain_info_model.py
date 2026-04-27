@@ -81,15 +81,13 @@ class DomainInfoModel(BaseModel):
 
     @property
     def domain_start_date(self):
-        if self.domain_start_time and isinstance(self.domain_start_time, datetime):
-            return self.domain_start_time.strftime('%Y-%m-%d')
+        pass
 
     start_date = domain_start_date
 
     @property
     def domain_expire_date(self):
-        if self.domain_expire_time and isinstance(self.domain_expire_time, datetime):
-            return self.domain_expire_time.strftime('%Y-%m-%d')
+        pass
 
     expire_date = domain_expire_date
 
@@ -99,27 +97,25 @@ class DomainInfoModel(BaseModel):
         域名过期天数，用于前端显示
         :return: int
         """
-        return time_util.get_diff_days(datetime.now(), self.domain_expire_time)
+        pass
 
     expire_days = real_domain_expire_days
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def tags(self):
-        if self.tags_raw:
-            return json.loads(self.tags_raw)
+        pass
 
     @tags.setter
     def tags(self, value):
-        self.tags_raw = json.dumps(value, ensure_ascii=False)
+        pass
 
     @property
     def tags_str(self):
-        if self.tags:
-            return '、'.join(self.tags)
+        pass
 
 
 # 数据导入导出字段关系

@@ -56,25 +56,23 @@ class CertificateModel(BaseModel):
 
     @property
     def certificate_id(self):
-        return self.id
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def start_date(self):
-        if self.start_time and isinstance(self.start_time, datetime):
-            return self.start_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def expire_date(self):
-        if self.expire_time and isinstance(self.expire_time, datetime):
-            return self.expire_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def real_time_expire_days(self):
@@ -83,7 +81,7 @@ class CertificateModel(BaseModel):
         expire_days 是更新数据时所计算的时间，有滞后性
         :return: int
         """
-        return time_util.get_diff_days(datetime.now(), self.expire_time)
+        pass
 
     def to_dict(self):
         data = model_to_dict(

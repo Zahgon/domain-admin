@@ -10,22 +10,7 @@ def list_with_relation_one(lst, field, model):
     :param model: 模型对象
     :return: list
     """
-
-    field_id = field + '_id'
-    field_ids = set(map(lambda item: item[field_id], lst))
-
-    field_models = model.select().where(
-        model.id.in_(field_ids)
-    )
-
-    field_map = {}
-    for field_model in field_models:
-        field_map[field_model.id] = field_model
-
-    for row in lst:
-        row[field] = field_map.get(row[field_id])
-
-    return lst
+    pass
 
 
 def list_with_relation_many(lst, field, model, limit=None):

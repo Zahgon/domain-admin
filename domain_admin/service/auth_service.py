@@ -23,28 +23,7 @@ def login(username, password):
     :param password: 明文密码
     :return: string token
     """
-    if not username:
-        raise AppException('用户名不能为空')
-
-    if not password:
-        raise AppException('密码不能为空')
-
-    user_row = UserModel.select().where(
-        UserModel.username == username
-    ).get_or_none()
-
-    if not user_row:
-        raise AppException('用户名或密码错误')
-
-    if not bcrypt_util.check_password(password, user_row.password):
-        raise AppException('用户名或密码错误')
-
-    if not user_row.status:
-        raise AppException('账号不可用')
-
-    return token_service.encode_token({
-        'user_id': user_row.id
-    })
+    pass
 
 
 def register(username, password, password_repeat):
@@ -80,35 +59,7 @@ def permission(role=RoleEnum.ADMIN):
 
     def outer_wrapper(func):
         @wraps(func)
-        def wrapper(*args, **kwargs):
-            if role is None:
-                # 跳过权限校验
-                pass
-            else:
-                current_user_id = g.user_id
-
-                if not current_user_id:
-                    raise AppException('用户未登录')
-
-                user_row = UserModel.get_by_id(current_user_id)
-                if not user_row:
-                    raise AppException('用户不存在')
-
-                if user_row.status != StatusEnum.Enabled:
-                    raise AppException('用户已禁用')
-
-                if not has_role_permission(current_role=user_row.role, need_permission=role):
-                    raise AppException('暂无权限')
-
-                # 当前用户数据全局可用
-                g.current_user_row = user_row
-
-            # execute
-            ret = func(*args, **kwargs)
-
-            return ret
-
-        return wrapper
+        pass
 
     return outer_wrapper
 
@@ -134,49 +85,12 @@ def has_role_permission(current_role, need_permission):
 
 @async_task_service.async_task_decorator("发送邮箱验证码")
 def send_verify_code_async(email):
-    send_verify_code(email)
+    pass
 
 
 def send_verify_code(email):
-    if not validate_util.is_email(email):
-        raise AppException('邮箱格式不正确')
-
-    code = secret_util.get_random_password()
-
-    cache_util.set_value(key=email, value=code, expire=5 * 60)
-
-    notify_service.send_email_to_user(
-        template='code-email.html',
-        subject='验证码',
-        data={'code': code},
-        email_list=[email]
-    )
+    pass
 
 
 def login_by_email(email, code):
-    if not validate_util.is_email(email):
-        raise AppException('邮箱格式不正确')
-
-    if not code:
-        raise AppException('验证码不能为空')
-
-    cache_code = cache_util.get_value(email)
-
-    if cache_code and code == cache_code:
-        pass
-    else:
-        raise AppException('验证码不正确')
-
-    user_row = UserModel.select().where(
-        UserModel.username == email
-    ).get_or_none()
-
-    if not user_row:
-        user_row = UserModel.create(
-            username=email,
-            password=''
-        )
-
-    return token_service.encode_token({
-        'user_id': user_row.id
-    })
+    pass

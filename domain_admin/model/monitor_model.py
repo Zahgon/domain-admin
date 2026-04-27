@@ -67,39 +67,39 @@ class MonitorModel(BaseModel):
 
     @property
     def monitor_id(self):
-        return self.id
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.format_datetime_label(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def content_dict(self):
-        return json.loads(self.content)
+        pass
 
     @property
     def http_url(self):
-        return self.content_dict.get('url')
+        pass
 
     @property
     def http_timeout(self):
-        return int(self.content_dict.get('timeout'))
+        pass
 
     @property
     def http_timeout_unit(self):
-        return self.content_dict.get('timeout_unit')
+        pass
 
     @property
     def http_timeout_unit_label(self):
-        return TimeUnitEnum.get_label(self.http_timeout_unit)
+        pass
 
     @property
     def interval_unit_label(self):
-        return TimeUnitEnum.get_label(self.interval_unit)
+        pass
 
     def to_dict(self):
         data = model_to_dict(

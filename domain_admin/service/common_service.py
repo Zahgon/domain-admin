@@ -14,19 +14,4 @@ def load_user_name(lst):
     :param lst: List[BaseModel]
     :return:
     """
-    user_ids = [row['user_id'] for row in lst]
-
-    # 主机数量
-    user_rows = UserModel.select().where(
-        UserModel.id.in_(user_ids)
-    )
-
-    user_map = {
-        str(user_row.id): user_row.username
-        for user_row in user_rows
-    }
-
-    for row in lst:
-        row['user_name'] = user_map.get(str(row['user_id']), '')
-
-    return lst
+    pass

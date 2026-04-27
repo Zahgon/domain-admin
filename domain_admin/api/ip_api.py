@@ -28,5 +28,4 @@ def query_domain_cname():
     查询域名的CNAME记录
     :return:
     """
-    domain = request.json['domain']
-    return dns_util.query_domain_cname(domain)
+    pass

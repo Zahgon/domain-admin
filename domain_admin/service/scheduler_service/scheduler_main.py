@@ -62,11 +62,7 @@ def update_job(cron_exp):
 
 
 def run_one_monitor_task(monitor_row):
-    next_run_time = monitor_service.run_monitor_warp(monitor_row)
-
-    # 监测任务
-    if next_run_time:
-        update_monitor_task(next_run_time)
+    pass
 
 
 def update_monitor_task(next_run_time):
@@ -85,17 +81,11 @@ def update_monitor_task(next_run_time):
 
 
 def get_monitor_task_next_run_time():
-    monitor_task = scheduler.get_job(job_id=scheduler_config.MONITOR_TASK_JOB_ID)
-
-    if monitor_task:
-        return monitor_task.next_run_time
+    pass
 
 
 def run_monitor_task():
-    next_run_time = monitor_service.run_monitor_task()
-
-    if next_run_time:
-        update_monitor_task(next_run_time)
+    pass
 
 
 # fix: OperationalError: (2006, ‘MySQL server has gone away’)
@@ -106,25 +96,4 @@ def run_task():
     定时任务
     :return:
     """
-    # 开始执行
-    log_row = LogSchedulerModel.create()
-
-    message = '执行成功'
-    status = True
-
-    for func in scheduler_config.TASK_LIST:
-        try:
-            func()
-        except Exception as e:
-            logger.error(traceback.format_exc())
-            status = False
-            message = str(e)
-
-    # 执行完毕
-    LogSchedulerModel.update({
-        'status': status,
-        'error_message': message,
-        'update_time': datetime_util.get_datetime(),
-    }).where(
-        LogSchedulerModel.id == log_row.id
-    ).execute()
+    pass

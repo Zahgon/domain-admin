@@ -42,17 +42,16 @@ class LogMonitorModel(BaseModel):
 
     @property
     def create_time_label(self):
-        return datetime_util.format_datetime_label(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def total_microsecond_time(self):
-        end_time = self.update_time or datetime.now()
-        return datetime_util.get_diff_time_with_microsecond(self.create_time, end_time)
+        pass
 
     @property
     def total_time_label(self):
-        return datetime_util.microsecond_for_human(self.total_microsecond_time)
+        pass

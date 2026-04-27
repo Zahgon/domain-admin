@@ -56,21 +56,19 @@ class AddressModel(BaseModel):
 
     @property
     def create_time_label(self):
-        return datetime_util.format_datetime_label(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def ssl_start_date(self):
-        if self.ssl_start_time and isinstance(self.ssl_start_time, datetime):
-            return self.ssl_start_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def ssl_expire_date(self):
-        if self.ssl_expire_time and isinstance(self.ssl_expire_time, datetime):
-            return self.ssl_expire_time.strftime('%Y-%m-%d')
+        pass
 
     @property
     def real_time_ssl_expire_days(self):
@@ -79,4 +77,4 @@ class AddressModel(BaseModel):
         ssl_expire_days 是更新数据时所计算的时间，有滞后性
         :return:
         """
-        return time_util.get_diff_days(datetime.now(), self.ssl_expire_time)
+        pass

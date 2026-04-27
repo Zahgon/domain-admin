@@ -14,10 +14,10 @@ class AppException(Exception):
         self.message = message
 
     def get_code(self):
-        return self.code
+        pass
 
     def get_message(self):
-        return self.message
+        pass
 
 
 class ForbiddenAppException(AppException):

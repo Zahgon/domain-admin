@@ -18,35 +18,7 @@ def get_async_task_log_list():
     获取操作日志列表
     :return:
     """
-    current_user_id = g.user_id
-
-    page = request.json.get('page', 1)
-    size = request.json.get('size', 10)
-
-    query = AsyncTaskModel.select()
-
-    total = query.count()
-
-    lst = []
-
-    if total > 0:
-        rows = query.order_by(
-            AsyncTaskModel.create_time.desc(),
-            AsyncTaskModel.id.desc(),
-        ).paginate(page, size)
-
-        lst = [model_to_dict(model=row, extra_attrs=[
-            'total_time',
-            'total_time_label',
-            'create_time_label',
-        ]) for row in rows]
-
-        common_service.load_user_name(lst)
-
-    return {
-        'list': lst,
-        'total': total
-    }
+    pass
 
 
 @auth_service.permission(role=RoleEnum.ADMIN)
@@ -55,4 +27,4 @@ def clear_async_task_log_list():
     清空日志
     :return:
     """
-    AsyncTaskModel.truncate_table()
+    pass

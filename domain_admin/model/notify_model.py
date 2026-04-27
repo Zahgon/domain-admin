@@ -56,115 +56,90 @@ class NotifyModel(BaseModel):
 
     @property
     def value(self):
-        if self.value_raw:
-            return json.loads(self.value_raw)
-        else:
-            return None
+        pass
 
     @property
     def groups(self):
-        if self.groups_raw:
-            return json.loads(self.groups_raw)
-        else:
-            return []
+        pass
 
     # email参数
     @property
     def email_list(self):
-        if self.value:
-            return self.value.get('email_list')
+        pass
 
     # webhook参数
     @property
     def webhook_method(self):
-        if self.value:
-            return self.value.get('method')
+        pass
 
     @property
     def webhook_url(self):
-        if self.value:
-            return self.value.get('url')
+        pass
 
     @property
     def webhook_headers(self):
-        if self.value:
-            return self.value.get('headers')
+        pass
 
     @property
     def webhook_body(self):
-        if self.value:
-            return self.value.get('body')
+        pass
 
     # 企业微信参数
     @property
     def work_weixin_corpid(self):
-        if self.value:
-            return self.value.get('corpid')
+        pass
 
     @property
     def work_weixin_corpsecret(self):
-        if self.value:
-            return self.value.get('corpsecret')
+        pass
 
     @property
     def work_weixin_body(self):
-        if self.value:
-            return self.value.get('body')
+        pass
 
     # dingtalk
     @property
     def ding_talk_appkey(self):
-        if self.value:
-            return self.value.get('appkey')
+        pass
 
     @property
     def ding_talk_appsecret(self):
-        if self.value:
-            return self.value.get('appsecret')
+        pass
 
     @property
     def ding_talk_body(self):
-        if self.value:
-            return self.value.get('body')
+        pass
 
     # 飞书
     @property
     def feishu_body(self):
-        if self.value:
-            return self.value.get('body')
+        pass
 
     @property
     def feishu_params(self):
-        if self.value:
-            return self.value.get('params')
+        pass
 
     @property
     def feishu_app_id(self):
-        if self.value:
-            return self.value.get('app_id')
+        pass
 
     @property
     def feishu_app_secret(self):
-        if self.value:
-            return self.value.get('app_secret')
+        pass
 
     # telegram
     @property
     def telegram_token(self):
-        if self.value:
-            return self.value.get('token')
+        pass
 
     @property
     def telegram_chat_id(self):
-        if self.value:
-            return self.value.get('chat_id')
+        pass
 
     @property
     def telegram_proxies(self):
-        if self.value:
-            return self.value.get('proxies')
+        pass
 
     @property
     def telegram_body(self):
-        if self.value:
-            return self.value.get('body')
+        pass

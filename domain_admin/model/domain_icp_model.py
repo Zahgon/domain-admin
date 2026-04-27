@@ -45,8 +45,8 @@ class DomainIcpModel(BaseModel):
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     @property
     def is_expired(self):
-        return datetime_util.is_less_than(self.expire_time, datetime.now())
+        pass

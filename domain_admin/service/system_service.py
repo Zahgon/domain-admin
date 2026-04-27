@@ -32,25 +32,11 @@ def get_config(key):
 
 
 def check_email_config(config):
-    if not config['mail_host']:
-        raise AppException('未设置发件邮箱服务器地址')
-
-    if not config['mail_port']:
-        raise AppException('未设置发件邮箱服务器端口')
-
-    if not config['mail_username']:
-        raise AppException('未设置发件人邮箱账号')
-
-    if not config['mail_password']:
-        raise AppException('未设置发件人邮箱密码')
+    pass
 
 
 def get_email_config():
-    config = get_system_config()
-
-    # check_email_config(config)
-
-    return config
+    pass
 
 
 def init_system_config(app):

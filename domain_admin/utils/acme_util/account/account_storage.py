@@ -61,7 +61,7 @@ class AccountMemoryStorage(AccountStorage):
         self.accounts = initial_accounts if initial_accounts is not None else {}
 
     def find_all(self) -> List[Account]:
-        return list(self.accounts.values())
+        pass
 
     def save(self, account: Account, client: ClientV2) -> None:
         if account.id in self.accounts:
@@ -69,10 +69,7 @@ class AccountMemoryStorage(AccountStorage):
         self.accounts[account.id] = account
 
     def load(self, account_id: str) -> Account:
-        try:
-            return self.accounts[account_id]
-        except KeyError:
-            raise errors.AccountNotFound(account_id)
+        pass
 
 
 class AccountFileStorage(AccountStorage):
@@ -106,80 +103,23 @@ class AccountFileStorage(AccountStorage):
         return os.path.join(account_dir_path, "meta.json")
 
     def _find_all_for_server_path(self, server_path: str) -> List[Account]:
-        accounts_dir = self.config.accounts_dir_for_server_path(server_path)
-        try:
-            candidates = os.listdir(accounts_dir)
-        except OSError:
-            return []
-
-        accounts = []
-        for account_id in candidates:
-            try:
-                accounts.append(self._load_for_server_path(account_id, server_path))
-            except errors.AccountStorageError:
-                logger.debug("Account loading problem", exc_info=True)
-
-        if not accounts and server_path in constants.LE_REUSE_SERVERS:
-            # find all for the next link down
-            prev_server_path = constants.LE_REUSE_SERVERS[server_path]
-            prev_accounts = self._find_all_for_server_path(prev_server_path)
-            # if we found something, link to that
-            if prev_accounts:
-                try:
-                    self._symlink_to_accounts_dir(prev_server_path, server_path)
-                except OSError:
-                    return []
-            accounts = prev_accounts
-        return accounts
+        pass
 
     def find_all(self) -> List[Account]:
-        return self._find_all_for_server_path(self.config.server_path)
+        pass
 
     def _symlink_to_account_dir(self, prev_server_path: str, server_path: str,
                                 account_id: str) -> None:
-        prev_account_dir = self._account_dir_path_for_server_path(account_id, prev_server_path)
-        new_account_dir = self._account_dir_path_for_server_path(account_id, server_path)
-        os.symlink(prev_account_dir, new_account_dir)
+        pass
 
     def _symlink_to_accounts_dir(self, prev_server_path: str, server_path: str) -> None:
-        accounts_dir = self.config.accounts_dir_for_server_path(server_path)
-        if os.path.islink(accounts_dir):
-            os.unlink(accounts_dir)
-        else:
-            os.rmdir(accounts_dir)
-        prev_account_dir = self.config.accounts_dir_for_server_path(prev_server_path)
-        os.symlink(prev_account_dir, accounts_dir)
+        pass
 
     def _load_for_server_path(self, account_id: str, server_path: str) -> Account:
-        account_dir_path = self._account_dir_path_for_server_path(account_id, server_path)
-        if not os.path.isdir(account_dir_path):  # isdir is also true for symlinks
-            if server_path in constants.LE_REUSE_SERVERS:
-                prev_server_path = constants.LE_REUSE_SERVERS[server_path]
-                prev_loaded_account = self._load_for_server_path(account_id, prev_server_path)
-                # we didn't error so we found something, so create a symlink to that
-                accounts_dir = self.config.accounts_dir_for_server_path(server_path)
-                # If accounts_dir isn't empty, make an account specific symlink
-                if os.listdir(accounts_dir):
-                    self._symlink_to_account_dir(prev_server_path, server_path, account_id)
-                else:
-                    self._symlink_to_accounts_dir(prev_server_path, server_path)
-                return prev_loaded_account
-            raise errors.AccountNotFound(f"Account at {account_dir_path} does not exist")
-
-        try:
-            with open(self._regr_path(account_dir_path)) as regr_file:
-                regr = messages.RegistrationResource.json_loads(regr_file.read())
-            with open(self._key_path(account_dir_path)) as key_file:
-                key = jose.JWK.json_loads(key_file.read())
-            with open(self._metadata_path(account_dir_path)) as metadata_file:
-                meta = Account.Meta.json_loads(metadata_file.read())
-        except IOError as error:
-            raise errors.AccountStorageError(error)
-
-        return Account(regr, key, meta)
+        pass
 
     def load(self, account_id: str) -> Account:
-        return self._load_for_server_path(account_id, self.config.server_path)
+        pass
 
     def save(self, account: Account, client: ClientV2) -> None:
         """Create a new account.
@@ -202,11 +142,7 @@ class AccountFileStorage(AccountStorage):
         :param Account account: account to update
 
         """
-        try:
-            dir_path = self._prepare(account)
-            self._update_regr(account, dir_path)
-        except IOError as error:
-            raise errors.AccountStorageError(error)
+        pass
 
     def update_meta(self, account: Account) -> None:
         """Update the meta resource.
@@ -214,11 +150,7 @@ class AccountFileStorage(AccountStorage):
         :param Account account: account to update
 
         """
-        try:
-            dir_path = self._prepare(account)
-            self._update_meta(account, dir_path)
-        except IOError as error:
-            raise errors.AccountStorageError(error)
+        pass
 
     def delete(self, account_id: str) -> None:
         """Delete registration info from disk

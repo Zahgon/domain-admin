@@ -16,7 +16,7 @@ def resolve_log_file(filename):
 
 def resolve_temp_url(filename):
     # return urljoin(TEMP_DIR_BASE_URL, filename)
-    return TEMP_DIR_BASE_URL + '/' + filename
+    pass
 
 
 def get_temp_filename(ext):
@@ -26,10 +26,7 @@ def get_temp_filename(ext):
 
 def save_temp_file(update_file):
     """保存上传的文件"""
-    ext = file_util.get_filename_ext(update_file.filename)
-    filename = get_temp_filename(ext)
-    update_file.save(filename)
-    return filename
+    pass
 
 
 if __name__ == '__main__':

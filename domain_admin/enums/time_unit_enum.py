@@ -51,26 +51,13 @@ class TimeUnitEnum(object):
 
     @staticmethod
     def get_label(value):
-        mapping = {k: v for k, v in TimeUnitEnum.get_config()}
-        return mapping.get(value)
+        pass
 
     @staticmethod
     def get_value(label):
-        mapping = {k: v for v, k in TimeUnitEnum.get_config()}
-        return mapping.get(label)
+        pass
 
     @staticmethod
     def to_millisecond(value, unit=Second):
         # 基础单位：毫秒
-        mapping = {
-            TimeUnitEnum.Millisecond: 1,
-            TimeUnitEnum.Second: 1000,
-            TimeUnitEnum.Minute: 1000 * 60,
-            TimeUnitEnum.Hour: 1000 * 60 * 60,
-            TimeUnitEnum.Day: 1000 * 60 * 60 * 24,
-            TimeUnitEnum.Week: 1000 * 60 * 60 * 24 * 7,
-            TimeUnitEnum.Month: 1000 * 60 * 60 * 24 * 30,
-            TimeUnitEnum.Year: 1000 * 60 * 60 * 24 * 365,
-        }
-
-        return value * mapping.get(unit)
+        pass

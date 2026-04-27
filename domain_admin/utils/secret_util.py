@@ -32,7 +32,7 @@ def get_random_password(size=6):
     :param size:
     :return:
     """
-    return get_random_secret()[0:size]
+    pass
 
 
 if __name__ == '__main__':

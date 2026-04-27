@@ -39,33 +39,4 @@ def add_domain_record(
     :param record_value: 记录值
     :return:
     """
-    logger.info("%s", {
-        'access_key_id': access_key_id,
-        'access_key_secret': access_key_secret,
-        'domain_name': domain_name,
-        'record_key': record_key,
-        'record_type': record_type,
-        'record_value': record_value,
-    })
-
-    # Please ensure that the environment variables ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set.
-    credentials = AccessKeyCredential(
-        access_key_id=access_key_id,
-        access_key_secret=access_key_secret
-    )
-
-    # use STS Token
-    # credentials = StsTokenCredential(os.environ['ALIBABA_CLOUD_ACCESS_KEY_ID'], os.environ['ALIBABA_CLOUD_ACCESS_KEY_SECRET'], os.environ['ALIBABA_CLOUD_SECURITY_TOKEN'])
-    client = AcsClient(region_id='cn-beijing', credential=credentials)
-
-    request = AddDomainRecordRequest()
-    request.set_accept_format('json')
-
-    request.set_DomainName(domain_name)
-    request.set_RR(record_key)
-    request.set_Type(record_type)
-    request.set_Value(record_value)
-
-    response = client.do_action_with_exception(request)
-    # python2:  print(response)
-    print(str(response, encoding='utf-8'))
+    pass

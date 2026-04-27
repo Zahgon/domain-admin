@@ -13,10 +13,7 @@ def read_csv(filename):
     :param filename: str
     :return: iterator
     """
-    with io.open(filename, 'r', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            yield row
+    pass
 
 
 def write_csv(filename, rows):
@@ -26,13 +23,7 @@ def write_csv(filename, rows):
     :param filename: str
     :return:
     """
-    if len(rows) == 0:
-        return
-
-    with open(filename, "w") as f:
-        writer = csv.DictWriter(f, rows[0].keys())
-        writer.writeheader()
-        writer.writerows(rows)
+    pass
 
 
 if __name__ == '__main__':

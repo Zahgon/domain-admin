@@ -14,4 +14,4 @@ class MyDateTimeField(DateTimeField):
     https://www.cnpython.com/qa/1516384
     """
     def get_modifiers(self):
-        return [6]
+        pass

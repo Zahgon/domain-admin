@@ -18,10 +18,7 @@ def check_group_permission(group_id, user_id):
     :param user_id:
     :return:
     """
-
-    group_row = GroupModel.get_by_id(group_id)
-    if group_row.user_id != user_id:
-        raise ForbiddenAppException()
+    pass
 
 
 def get_or_create_group_map(lst, user_id):
@@ -31,29 +28,7 @@ def get_or_create_group_map(lst, user_id):
     :param user_id: int 用户id
     :return:
     """
-    # 导入分组
-    group_name_list = list(set(name for name in lst if name and name.strip()))
-
-    group_map = get_group_map(group_name_list, user_id)
-
-    # 比较
-    if len(group_name_list) > len(group_map):
-        new_group_name_list = [
-            {
-                'name': group_name,
-                'user_id': user_id,
-            } for group_name in group_name_list
-            if group_name not in group_map
-        ]
-
-        # 批量写入
-        if new_group_name_list:
-            for batch in chunked(new_group_name_list, 500):
-                GroupModel.insert_many(batch).execute()
-
-        group_map = get_group_map(group_name_list, user_id)
-
-    return group_map
+    pass
 
 
 def get_group_map(lst, user_id):
@@ -63,15 +38,7 @@ def get_group_map(lst, user_id):
     :param user_id: int
     :return:
     """
-    group_rows = GroupModel.select().where(
-        GroupModel.name.in_(lst),
-        GroupModel.user_id == user_id
-    )
-
-    return {
-        group_row.name: group_row.id
-        for group_row in group_rows
-    }
+    pass
 
 
 def load_group_name(lst):
@@ -80,22 +47,7 @@ def load_group_name(lst):
     :param lst:
     :return: list with group_name
     """
-    group_ids = [row['group_id'] for row in lst]
-
-    # 分类
-    group_rows = GroupModel.select().where(
-        GroupModel.id.in_(group_ids)
-    )
-
-    group_map = {
-        str(group_row.id): group_row.name
-        for group_row in group_rows
-    }
-
-    for row in lst:
-        row['group_name'] = group_map.get(str(row['group_id']), '')
-
-    return lst
+    pass
 
 
 def get_group_name_by_id(group_id):
@@ -104,6 +56,4 @@ def get_group_name_by_id(group_id):
     :param group_id:
     :return:
     """
-    row = GroupModel.get_or_none(group_id)
-    if row:
-        return row.name
+    pass

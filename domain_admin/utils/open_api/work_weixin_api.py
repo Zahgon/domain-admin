@@ -24,14 +24,7 @@ def get_access_token(corpid, corpsecret):
        "expires_in": 7200
     }
     """
-    url = 'https://qyapi.weixin.qq.com/cgi-bin/gettoken'
-    params = {
-        'corpid': corpid,
-        'corpsecret': corpsecret
-    }
-
-    res = requests.get(url, params=params)
-    return res.json()
+    pass
 
 
 def send_message(access_token, body):
@@ -54,11 +47,4 @@ def send_message(access_token, body):
       "response_code": "xyzxyz"
     }
     """
-    url = 'https://qyapi.weixin.qq.com/cgi-bin/message/send'
-
-    params = {
-        'access_token': access_token,
-    }
-
-    res = requests.post(url, params=params, json=body)
-    return res.json()
+    pass

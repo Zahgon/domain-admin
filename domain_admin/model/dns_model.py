@@ -43,8 +43,8 @@ class DnsModel(BaseModel):
 
     @property
     def create_time_label(self):
-        return datetime_util.format_datetime_label(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass

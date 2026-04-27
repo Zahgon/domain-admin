@@ -64,9 +64,7 @@ ENDPOINT_OPTIONS = [
 
 
 def get_endpoint_by_value(value):
-    for item in ENDPOINT_OPTIONS:
-        if item['value'] == value:
-            return item['endpoint']
+    pass
 
 
 def cname_to_oss_info(cname):
@@ -75,17 +73,7 @@ def cname_to_oss_info(cname):
     :param cname:
     :return: zaiting  oss-cn-beijing.aliyuncs.com
     """
-    lst = dns_util.query_domain_cname(cname)
-
-    if lst and len(lst) > 0:
-        domain = lst[0]
-
-        return {
-            'bucket_name': domain.split('.')[0],
-            'endpoint': 'https://' + domain_util.get_domain_parent(domain).strip('.')
-        }
-    else:
-        return None
+    pass
 
 
 def put_bucket_cname(
@@ -108,23 +96,4 @@ def put_bucket_cname(
     :param endpoint:
     :return:
     """
-    # 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
-    auth = oss2.ProviderAuth(
-        StaticCredentialsProvider(access_key_id=access_key_id, access_key_secret=access_key_secret)
-    )
-
-    # yourEndpoint填写Bucket所在地域对应的Endpoint。以华东1（杭州）为例，Endpoint填写为https://oss-cn-hangzhou.aliyuncs.com。
-    # 填写Bucket名称，例如examplebucket。
-    bucket = oss2.Bucket(
-        auth=auth,
-        # https://oss-cn-beijing.aliyuncs.com
-        endpoint=endpoint,
-        bucket_name=bucket_name
-    )
-
-    cert = oss2.models.CertInfo(certificate=certificate, private_key=private_key)
-    # 通过force=True设置强制覆盖旧版证书。
-    # 通过delete_certificate选择是否删除证书。设置为delete_certificate=True表示删除证书，设置为delete_certificate=False表示不删除证书。
-    # cert = oss2.models.CertInfo(certificate=certificate, private_key=private_key, force=True, delete_certificate=False)
-    input = oss2.models.PutBucketCnameRequest(domain, cert)
-    bucket.put_bucket_cname(input)
+    pass

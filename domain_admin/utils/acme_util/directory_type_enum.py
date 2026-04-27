@@ -44,12 +44,8 @@ DIRECTORY_URL_OPTIONS = [
 
 
 def get_directory_url_option(directory_type):
-    for item in DIRECTORY_URL_OPTIONS:
-        if item['value'] == directory_type:
-            return item
+    pass
 
 
 def get_directory_url(directory_type):
-    item = get_directory_url_option(directory_type)
-    if item:
-        return item['directory_url']
+    pass

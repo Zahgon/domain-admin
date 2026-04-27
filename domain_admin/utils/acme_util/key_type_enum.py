@@ -41,12 +41,8 @@ KEY_TYPE_OPTIONS = [
 
 
 def get_key_type_option(value):
-    for item in KEY_TYPE_OPTIONS:
-        if item['value'] == value:
-            return item
+    pass
 
 
 def get_key_type(value):
-    item = get_key_type_option(value)
-    if item:
-        return item['type']
+    pass

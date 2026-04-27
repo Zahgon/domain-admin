@@ -12,11 +12,7 @@ def is_phone(phone):
     :param phone: str/none
     :return: bool
     """
-    if not phone:
-        return False
-
-    result = re.match('^1[34578]\d{9}$', phone)
-    return True if result else False
+    pass
 
 
 def is_email(email):
@@ -25,12 +21,7 @@ def is_email(email):
     :param email: str/none
     :return: bool
     """
-    if not email:
-        return False
-
-    result = re.match('^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$', email)
-
-    return True if result else False
+    pass
 
 
 def is_domain(domain):
@@ -40,10 +31,5 @@ def is_domain(domain):
     :param domain: str/none
     :return: bool
     """
-    if not domain:
-        return False
-
-    result = re.match('^(?=^.{3,255}$)[a-zA-Z0-9][-a-zA-Z0-9]{0,62}(\.[a-zA-Z0-9][-a-zA-Z0-9]{0,62})+$', domain)
-
-    return True if result else False
+    pass
 

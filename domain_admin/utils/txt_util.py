@@ -12,9 +12,7 @@ def read_txt(filename):
     :param filename:
     :return:
     """
-    with open(filename, 'r') as f:
-        for line in f.readlines():
-            yield line.strip()
+    pass
 
 
 def write_txt(filename, rows):

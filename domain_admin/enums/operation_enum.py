@@ -26,12 +26,4 @@ class OperationEnum(object):
 
     @staticmethod
     def get_label(value):
-        mapping = {
-            OperationEnum.CREATE: '添加',
-            OperationEnum.UPDATE: '更新',
-            OperationEnum.DELETE: '删除',
-            OperationEnum.BATCH_DELETE: '批量删除',
-
-        }
-
-        return mapping.get(value)
+        pass

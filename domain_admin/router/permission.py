@@ -41,23 +41,7 @@ API_PREFIX = '/api'
 
 
 def parse_token():
-    logger.info('check_permission: %s', request.path)
-
-    # 仅校验api
-    if not request.path.startswith(API_PREFIX):
-        return
-
-    # 白名单直接通过
-    if request.path in WHITE_LIST:
-        return
-
-    # 获取token
-    token = request.headers.get(TOKEN_KEY)
-
-    if token:
-        # 解析token，并全局挂载
-        payload = token_service.decode_token(token)
-        g.user_id = payload['user_id']
+    pass
 
     # root 权限 api
     # if request.path in ADMIN_API_LIST:

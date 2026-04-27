@@ -52,17 +52,12 @@ class AsyncTaskModel(BaseModel):
 
     @property
     def total_time(self):
-        if self.start_time and self.end_time:
-            return datetime_util.get_diff_time(self.start_time, self.end_time)
-        elif self.start_time:
-            return datetime_util.get_diff_time(self.start_time, datetime.now())
-        else:
-            return 0
+        pass
 
     @property
     def total_time_label(self):
-        return datetime_util.seconds_for_human(self.total_time)
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass

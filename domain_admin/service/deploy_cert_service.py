@@ -20,19 +20,7 @@ def load_cert_deploy_host(lst):
     :param lst:
     :return:
     """
-    deploy_host_ids = [row['deploy_host_id'] for row in lst]
-
-    deploy_host_rows = HostModel.select().where(
-        HostModel.id.in_(deploy_host_ids)
-    )
-
-    deploy_host_map = {
-        str(row.id): row.to_hidden_dict()
-        for row in deploy_host_rows
-    }
-
-    for row in lst:
-        row['deploy_host'] = deploy_host_map.get(str(row['deploy_host_id']), None)
+    pass
 
 
 def handle_deploy_cert(deploy_cert_row):
@@ -42,35 +30,4 @@ def handle_deploy_cert(deploy_cert_row):
     :param deploy_cert_row: DeployCertModel
     :return:
     """
-    # 部署证书
-    cert_row = CertificateModel.get_by_id(deploy_cert_row.cert_id)
-
-    status = DeployStatusEnum.PENDING
-
-    err = None
-
-    # deploy
-    try:
-        issue_certificate_service.deploy_certificate_file(
-            host_id=deploy_cert_row.deploy_host_id,
-            key_content=cert_row.ssl_certificate_key,
-            pem_content=cert_row.ssl_certificate,
-            key_deploy_path=deploy_cert_row.deploy_key_file,
-            pem_deploy_path=deploy_cert_row.deploy_fullchain_file,
-            reload_cmd=deploy_cert_row.deploy_reloadcmd
-        )
-        status = DeployStatusEnum.SUCCESS
-    except Exception as e:
-        err = e
-        logger.error(traceback.format_exc())
-        status = DeployStatusEnum.ERROR
-
-    # update status
-    DeployCertModel.update(
-        status=status,
-        update_time=datetime_util.get_datetime(),
-    ).where(
-        DeployCertModel.id == deploy_cert_row.id
-    ).execute()
-
-    return err
+    pass

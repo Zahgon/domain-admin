@@ -38,7 +38,7 @@ def get_domain_ip(domain):
     :param domain: str
     :return: str
     """
-    return socket.gethostbyname(domain)
+    pass
 
 
 if __name__ == '__main__':

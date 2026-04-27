@@ -15,17 +15,9 @@ def get_cert_information():
     获取域名证书信息
     :return:
     """
-    if request.method == 'GET':
-        domain = request.args['domain']
-    else:
-        domain = request.json['domain']
-
-    # 解析域名
-    return cert_service.get_cert_information(domain=domain)
+    pass
 
 
 @auth_service.permission(role=RoleEnum.USER)
 def parse_public_cert():
-    certificate = request.json['certificate']
-    parsed_cert = cert_common.parse_public_cert(certificate)
-    return parsed_cert.to_dict() if parsed_cert else parsed_cert
+    pass

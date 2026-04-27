@@ -55,15 +55,15 @@ class DeployCertModel(BaseModel):
 
     @property
     def deploy_cert_id(self):
-        return self.id
+        pass
 
     @property
     def create_time_label(self):
-        return datetime_util.time_for_human(self.create_time)
+        pass
 
     @property
     def update_time_label(self):
-        return datetime_util.time_for_human(self.update_time)
+        pass
 
     def to_dict(self):
         data = model_to_dict(

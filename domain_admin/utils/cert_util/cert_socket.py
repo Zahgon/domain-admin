@@ -25,8 +25,7 @@ def create_ssl_context():
     ssl上下文
     :return:
     """
-
-    return ssl.create_default_context()
+    pass
 
 
 def get_domain_cert(host, port=443, timeout=3):
