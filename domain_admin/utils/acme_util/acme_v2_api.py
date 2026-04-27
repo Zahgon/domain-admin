@@ -182,13 +182,7 @@ def get_zerossl_eab():
         "eab_hmac_key": "yyy"
     }
     """
-    url = 'https://api.zerossl.com/acme/eab-credentials-email'
-    res = requests.post(
-        url=url,
-        data={'email': "admin@domain-admin.cn"}
-    )
-
-    return res.json()
+    pass
 
 
 def create_account(client_acme, directory_type=DirectoryTypeEnum.LETS_ENCRYPT):

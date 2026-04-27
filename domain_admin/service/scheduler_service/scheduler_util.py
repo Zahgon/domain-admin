@@ -15,18 +15,4 @@ def crontab_compatible_weekday(expr):
     day_of_week: number or name of weekday (0-6 or mon,tue,wed,thu,fri,sat,sun)
     ref: https://github.com/agronholm/apscheduler/issues/286#issuecomment-449273964
     """
-    if expr == "*":
-        return expr
-
-    mapping = {
-        "0": "sun",
-        "1": "mon",
-        "2": "tue",
-        "3": "wed",
-        "4": "thu",
-        "5": "fri",
-        "6": "sat",
-        "7": "sun"
-    }
-
-    return "".join(map(lambda x: mapping.get(x, x), expr))
+    pass

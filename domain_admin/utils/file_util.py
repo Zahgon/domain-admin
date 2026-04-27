@@ -25,7 +25,7 @@ def get_random_filename(ext):
     :param ext: str
     :return:
     """
-    return str(uuid.uuid4()) + '.' + ext
+    pass
 
 
 def get_filename_ext(filename):

@@ -19,18 +19,4 @@ def execute_migrate():
     版本升级 1.1.0 => 1.2.12
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.domain_check_time.name,
-            DomainModel.domain_check_time),
-        
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.ip_check_time.name,
-            DomainModel.ip_check_time),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

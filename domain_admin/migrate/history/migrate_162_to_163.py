@@ -20,21 +20,4 @@ def execute_migrate():
     版本升级 1.6.2 => 1.6.3
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            DomainInfoModel._meta.table_name,
-            DomainInfoModel.version.name,
-            DomainInfoModel.version
-        ),
-
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.version.name,
-            DomainModel.version
-        ),
-
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

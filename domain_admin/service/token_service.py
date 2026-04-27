@@ -19,20 +19,7 @@ def encode_token(payload):
     :param payload: dict
     :return: byte
     """
-    # config = system_service.get_system_config()
-    # secret_key = config['secret_key']
-
-    secret_key = current_app.config[ConfigKeyEnum.SECRET_KEY]
-    token_expire_days = int(current_app.config[ConfigKeyEnum.TOKEN_EXPIRE_DAYS])
-
-    # bugfix 用户删除token过期天数变量后报错
-    # token_expire_days = TOKEN_EXPIRE_DAYS
-
-    # 使用utc时间
-    payload['exp'] = datetime.utcnow() + timedelta(days=token_expire_days)
-
-    # 返回 str 部分Python版本会报错
-    return jwt.encode(payload=payload, key=secret_key, algorithm='HS256')
+    pass
 
 
 def decode_token(token):
@@ -41,14 +28,7 @@ def decode_token(token):
     :param token: str
     :return:  dict
     """
-    # config = system_service.get_system_config()
-
-    secret_key = current_app.config[ConfigKeyEnum.SECRET_KEY]
-
-    try:
-        return jwt.decode(jwt=token, key=secret_key, algorithms=['HS256'])
-    except Exception:
-        raise AppException('token无效')
+    pass
 
 
 if __name__ == '__main__':

@@ -19,19 +19,4 @@ def execute_migrate():
     版本升级 1.3.6 => 1.4.0-alpha
     :return:
     """
-
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.root_domain.name,
-            DomainModel.root_domain),
-
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.is_dynamic_host.name,
-            DomainModel.is_dynamic_host),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

@@ -24,21 +24,7 @@ def get_migrator(db):
     :param db:
     :return:
     """
-
-    # mysql
-    if isinstance(db, MySQLDatabase):
-        return MySQLMigrator(db)
-    # sqlite
-    elif isinstance(db, SqliteDatabase):
-        return SqliteMigrator(db)
-    # Cockroach
-    elif isinstance(db, CockroachDatabase):
-        return CockroachDBMigrator(db)
-    # Postgresql
-    elif isinstance(db, PostgresqlDatabase):
-        return PostgresqlMigrator(db)
-    else:
-        return SchemaMigrator(db)
+    pass
 
 
 def try_execute_migrate(migrate_rows):
@@ -47,8 +33,4 @@ def try_execute_migrate(migrate_rows):
     :param migrate_rows: list
     :return:
     """
-    for migrate_row in migrate_rows:
-        try:
-            migrate(migrate_row)
-        except Exception as e:
-            logger.error(traceback.format_exc())
+    pass

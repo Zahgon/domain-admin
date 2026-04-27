@@ -17,23 +17,4 @@ def execute_migrate():
     版本升级 1.0.6 => 1.1.0
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.domain_start_time.name,
-            DomainModel.domain_start_time),
-
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.domain_expire_time.name,
-            DomainModel.domain_expire_time),
-
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.domain_expire_days.name,
-            DomainModel.domain_expire_days),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

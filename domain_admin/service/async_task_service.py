@@ -32,7 +32,7 @@ def submit_task(fn, *args, **kwargs):
     :param kwargs:
     :return:
     """
-    return executor.submit(fn, *args, **kwargs)
+    pass
 
 
 def async_task_decorator(task_name):
@@ -41,12 +41,7 @@ def async_task_decorator(task_name):
     :param task_name:
     :return:
     """
-
-    def outer_wrapper(func):
-        @wraps(func)
-        pass
-
-    return outer_wrapper
+    pass
 
 
 def sync_task_decorator(task_name):
@@ -55,9 +50,4 @@ def sync_task_decorator(task_name):
     :param task_name:
     :return:
     """
-
-    def outer_wrapper(func):
-        @wraps(func)
-        pass
-
-    return outer_wrapper
+    pass

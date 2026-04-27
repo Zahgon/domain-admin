@@ -18,8 +18,7 @@ def get_ip_info():
     获取ip地址的信息
     :return:
     """
-    ip = request.json['ip']
-    return ip_util.get_ip_info(ip)
+    pass
 
 
 @auth_service.permission(role=RoleEnum.USER)

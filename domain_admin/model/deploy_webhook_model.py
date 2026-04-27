@@ -69,13 +69,4 @@ class DeployWebhookModel(BaseModel):
         pass
 
     def to_dict(self):
-        data = model_to_dict(
-            model=self,
-            extra_attrs=[
-                'deploy_webhook_id',
-                'create_time_label',
-                'update_time_label',
-                'headers',
-            ]
-        )
-        return data
+        pass

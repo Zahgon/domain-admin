@@ -15,14 +15,4 @@ for item in translate_config:
 
 
 def translate(text):
-    language = 'zh-CN'
-
-    try:
-        language = request.headers.get(LANGUAGE_KEY)
-    except Exception as e:
-        pass
-
-    if text in translate_map:
-        return translate_map[text].get(language) or text
-    else:
-        return text
+    pass

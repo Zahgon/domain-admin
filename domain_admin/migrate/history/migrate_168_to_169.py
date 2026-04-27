@@ -20,20 +20,4 @@ def execute_migrate():
     版本升级 1.6.8 => 1.6.9
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            table=AddressModel._meta.table_name,
-            column_name=AddressModel.source.name,
-            field=AddressModel.source
-        ),
-
-        migrator.add_column(
-            table=AddressModel._meta.table_name,
-            column_name=AddressModel.comment.name,
-            field=AddressModel.comment
-        ),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

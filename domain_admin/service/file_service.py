@@ -7,11 +7,11 @@ from domain_admin.utils import file_util
 
 
 def resolve_temp_file(filename):
-    return os.path.join(TEMP_DIR, filename)
+    pass
 
 
 def resolve_log_file(filename):
-    return os.path.join(LOG_DIR, filename)
+    pass
 
 
 def resolve_temp_url(filename):
@@ -20,8 +20,7 @@ def resolve_temp_url(filename):
 
 
 def get_temp_filename(ext):
-    filename = file_util.get_random_filename(ext)
-    return resolve_temp_file(filename)
+    pass
 
 
 def save_temp_file(update_file):

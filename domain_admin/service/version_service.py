@@ -21,12 +21,7 @@ def get_local_version():
     获取本地最新版本号
     :return:
     """
-    row = VersionModel.select().order_by(
-        VersionModel.create_time.desc()
-    ).get_or_none()
-
-    if row:
-        return row.version
+    pass
 
 
 def get_current_version():
@@ -34,7 +29,7 @@ def get_current_version():
     获取当前版本号
     :return:
     """
-    return VERSION
+    pass
 
 
 def update_version():
@@ -42,23 +37,4 @@ def update_version():
     版本升级
     :return:
     """
-    local_version = get_local_version()
-    current_version = get_current_version()
-    logger.info("local_version: %s => current_version: %s", local_version, current_version)
-
-    # 版本号校验
-    if local_version == current_version:
-        return
-
-    # 版本不一致才需要升级
-    if local_version is not None:
-        migrate.execute_migrate(local_version)
-
-    # 更新版本号
-    # fix: 多实例同时启动版本号写入失败问题
-    try:
-        VersionModel.create(
-            version=current_version
-        )
-    except IntegrityError:
-        pass
+    pass

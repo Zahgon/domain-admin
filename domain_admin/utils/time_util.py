@@ -20,12 +20,7 @@ def parse_time(time_str):
     :param time_str: str
     :return: datetime
     """
-
-    # fix: Python2 TypeError: Required argument 'tz' (pos 1) not found
-    return datetime.strptime(
-        parser.parse(time_str).astimezone(tzlocal()).strftime(DATETIME_FORMAT),
-        DATETIME_FORMAT
-    )
+    pass
 
 
 def get_diff_days(start_date, end_date):

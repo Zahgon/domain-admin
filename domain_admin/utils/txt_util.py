@@ -22,9 +22,7 @@ def write_txt(filename, rows):
     :param rows:
     :return:
     """
-    with open(filename, 'w') as f:
-        for row in rows:
-            f.write(row + os.linesep)
+    pass
 
 
 if __name__ == '__main__':

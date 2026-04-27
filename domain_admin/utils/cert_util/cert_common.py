@@ -101,7 +101,7 @@ def parse_time(time_str):
     :param time_str: str
     :return: str
     """
-    return parser.parse(time_str).astimezone().strftime(cert_consts.DATETIME_FORMAT)
+    pass
 
 
 def parse_datetime(time_str):
@@ -110,7 +110,7 @@ def parse_datetime(time_str):
     :param time_str: str
     :return: datetime
     """
-    return parser.parse(time_str).astimezone().replace(tzinfo=None)
+    pass
 
 
 def parse_domain_with_port(domain_with_port):
@@ -122,19 +122,7 @@ def parse_domain_with_port(domain_with_port):
         www.domain.com:8888
     :return: dict
     """
-    if ':' in domain_with_port:
-        domain, port = domain_with_port.split(':')
-    else:
-        domain = domain_with_port
-        port = cert_consts.SSL_DEFAULT_PORT
-
-    if not isinstance(port, int):
-        port = int(port)
-
-    return {
-        'domain': domain,
-        'port': port,
-    }
+    pass
 
 
 def short_name_convert(data):
@@ -143,20 +131,7 @@ def short_name_convert(data):
     :param data: dict
     :return: dict
     """
-    name_map = {
-        'C': 'countryName',
-        'CN': 'commonName',
-        'O': 'organizationName',
-        'OU': 'organizationalUnitName',
-        'L': 'localityName',
-        'ST': 'stateOrProvinceName'
-    }
-
-    dct = {}
-    for key, value in name_map.items():
-        dct[key] = data.get(value, '')
-
-    return dct
+    pass
 
 
 class X509Item(object):
@@ -171,24 +146,7 @@ class X509Item(object):
     subjectAltName = []
 
     def to_dict(self):
-        return {
-            'subject': self.subject,
-            'version': self.version,
-            'issuer': self.issuer,
-            'notAfter': self.notAfter,
-            'notBefore': self.notBefore,
-            'serialNumber': self.serialNumber,
-            'signatureAlgorithm': self.signatureAlgorithm,
-            'subjectAltName': self.subjectAltName,
-            'hasExpired': self.hasExpired,
-            'totalDays': self.totalDays,
-            'expireDays': self.expireDays,
-            'certBrand': self.certBrand,
-            'certTypeByVerifyWay': self.certTypeByVerifyWay,
-            'certTypeByVerifyWayLabel': self.certTypeByVerifyWayLabel,
-            'certTypeByDomainCount': self.certTypeByDomainCount,
-            'certTypeByDomainCountLabel': self.certTypeByDomainCountLabel,
-        }
+        pass
 
     @property
     def totalDays(self):

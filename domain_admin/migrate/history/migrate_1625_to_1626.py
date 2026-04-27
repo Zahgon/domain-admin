@@ -22,15 +22,4 @@ def execute_migrate():
     版本升级 1.6.25 => 1.6.26
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        # version
-        migrator.alter_column_type(
-            table=HostModel._meta.table_name,
-            column=HostModel.private_key,
-            field=HostModel.private_key
-        )
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

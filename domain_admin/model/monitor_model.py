@@ -102,23 +102,7 @@ class MonitorModel(BaseModel):
         pass
 
     def to_dict(self):
-        data = model_to_dict(
-            model=self,
-            extra_attrs=[
-                'create_time_label',
-                'update_time_label',
-                'content_dict',
-                'monitor_id',
-                'http_url',
-                'http_timeout',
-                'http_timeout_unit',
-                'http_timeout_unit_label',
-                'interval_unit_label',
-            ]
-        )
-
-        data['content'] = data.pop('content_dict')
-        return data
+        pass
 
 
 # 数据导入导出字段关系

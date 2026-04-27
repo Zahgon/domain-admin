@@ -25,14 +25,7 @@ def add_operation_log(user_id, table, type_id, before, after):
     :param before: Dict
     :return:
     """
-
-    LogOperationModel.create(
-        user_id=user_id,
-        table=table,
-        type_id=type_id,
-        before=json_util.json_encode(before),
-        after=json_util.json_encode(after)
-    )
+    pass
 
 
 def operation_log_decorator(
@@ -47,9 +40,4 @@ def operation_log_decorator(
     :param operation_type_id: int 操作类型id
     :return:
     """
-
-    def outer_wrapper(func):
-        @wraps(func)
-        pass
-
-    return outer_wrapper
+    pass

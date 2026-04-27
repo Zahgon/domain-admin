@@ -17,8 +17,7 @@ def get_icp(domain):
     :param domain:
     :return: ICPItem
     """
-    # 第三方接口
-    return uomg_icp_api.get_icp_from_uomg(domain)
+    pass
 
 
 if __name__ == '__main__':

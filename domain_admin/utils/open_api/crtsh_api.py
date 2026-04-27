@@ -22,20 +22,7 @@ def search(domain):
     :param domain: str 顶级域名
     :return:
     """
-    url = "https://crt.sh/"
-
-    params = {
-        'q': domain,
-        'output': 'json'
-    }
-
-    headers = {
-        'User-Agent': USER_AGENT
-    }
-
-    req = requests.get(url=url, params=params, headers=headers)
-
-    return req.json()
+    pass
 
 
 if __name__ == '__main__':

@@ -34,20 +34,7 @@ def register(username, password, password_repeat):
     :param password_repeat: 重复密码
     :return:
     """
-    user_row = UserModel.select().where(
-        UserModel.username == username
-    ).get_or_none()
-
-    if user_row:
-        raise AppException('用户已存在')
-
-    if password != password_repeat:
-        raise AppException('密码不一致')
-
-    return UserModel.create(
-        username=username,
-        password=bcrypt_util.encode_password(password)
-    )
+    pass
 
 
 def permission(role=RoleEnum.ADMIN):
@@ -56,12 +43,7 @@ def permission(role=RoleEnum.ADMIN):
     :param role:
     :return:
     """
-
-    def outer_wrapper(func):
-        @wraps(func)
-        pass
-
-    return outer_wrapper
+    pass
 
 
 def has_role_permission(current_role, need_permission):
@@ -71,16 +53,7 @@ def has_role_permission(current_role, need_permission):
     :param need_permission:
     :return:
     """
-    if not need_permission:
-        return True
-
-    current_permission = []
-
-    for item in ROLE_PERMISSION:
-        if item['role'] == current_role:
-            current_permission = item['permission']
-
-    return need_permission in current_permission
+    pass
 
 
 @async_task_service.async_task_decorator("发送邮箱验证码")

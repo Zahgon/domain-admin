@@ -35,18 +35,10 @@ class FlaskApp(Flask):
 
     def make_response(self, rv):
 
-        if isinstance(rv, self.json_data_class) or rv is None:
-            rv = ApiResult.success(rv)
-
-        if isinstance(rv, ApiResult):
-            return Response(rv.to_json(), content_type='application/json;charset=utf-8')
-
-        return super(FlaskApp, self).make_response(rv)
+        pass
 
     def get(self, rule, **options):
-        options.setdefault('methods', ['GET'])
-        return super(FlaskApp, self).route(rule, **options)
+        pass
 
     def post(self, rule, **options):
-        options.setdefault('methods', ['POST'])
-        return super(FlaskApp, self).route(rule, **options)
+        pass

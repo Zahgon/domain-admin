@@ -20,36 +20,4 @@ def get_domain_icp(domain):
     :param domain:
     :return: ICPItem / None
     """
-
-    domain_icp_row = DomainIcpModel.select().where(
-        DomainIcpModel.domain == domain,
-    ).first()
-
-    if domain_icp_row and not domain_icp_row.is_expired:
-        item = ICPItem()
-        item.domain = domain
-        item.icp = domain_icp_row.icp_licence
-        item.name = domain_icp_row.icp_company
-    else:
-        item = None
-
-        try:
-            item = icp_util.get_icp(domain)
-        except Exception as e:
-            logger.debug(traceback.format_exc())
-
-        if item:
-            data = {
-                'domain': domain,
-                'icp_company': item.name,
-                'icp_licence': item.icp,
-                # 缓存有效期 23小时
-                'expire_time': datetime.now() + timedelta(hours=23)
-            }
-
-            if domain_icp_row:
-                DomainIcpModel.set_by_id(domain_icp_row.id, data)
-            else:
-                DomainIcpModel.create(**data)
-
-    return item
+    pass

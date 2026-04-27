@@ -38,16 +38,7 @@ class TimeUnitEnum(object):
 
     @staticmethod
     def get_config():
-        return [
-            (TimeUnitEnum.Millisecond, '毫秒'),
-            (TimeUnitEnum.Second, '秒'),
-            (TimeUnitEnum.Minute, '分钟'),
-            (TimeUnitEnum.Hour, '小时'),
-            (TimeUnitEnum.Day, '天'),
-            (TimeUnitEnum.Week, '周'),
-            (TimeUnitEnum.Month, '月'),
-            (TimeUnitEnum.Year, '年'),
-        ]
+        pass
 
     @staticmethod
     def get_label(value):

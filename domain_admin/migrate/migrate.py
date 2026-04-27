@@ -15,13 +15,4 @@ def execute_migrate(local_version):
     :param local_version: 本地最新版本
     :return:
     """
-
-    for config in MIGRATE_CONFIG:
-        local_versions = config['local_versions']
-        update_version = config['update_version']
-        migrate_func = config['migrate_func']
-
-        if local_version in local_versions:
-            logger.info('update version: %s => %s', local_version, update_version)
-            migrate_func()
-            local_version = update_version
+    pass

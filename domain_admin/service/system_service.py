@@ -15,20 +15,11 @@ def get_system_config():
     获取系统配置
     :return:
     """
-    rows = SystemModel.select(
-        SystemModel.key,
-        SystemModel.value,
-    )
-
-    config = {}
-    for row in rows:
-        config[row.key] = row.value
-
-    return config
+    pass
 
 
 def get_config(key):
-    return get_system_config().get(key)
+    pass
 
 
 def check_email_config(config):
@@ -45,21 +36,4 @@ def init_system_config(app):
     :param app:
     :return:
     """
-
-    config = get_system_config()
-
-    # 旧版本已存在
-    app.config[ConfigKeyEnum.SECRET_KEY] = config[ConfigKeyEnum.SECRET_KEY]
-    app.config[ConfigKeyEnum.TOKEN_EXPIRE_DAYS] = config[ConfigKeyEnum.TOKEN_EXPIRE_DAYS]
-
-    # 兼容老版本 prometheus key
-    if ConfigKeyEnum.PROMETHEUS_KEY in config:
-        app.config[ConfigKeyEnum.PROMETHEUS_KEY] = config[ConfigKeyEnum.PROMETHEUS_KEY]
-    else:
-        SystemModel.create(
-            key=ConfigKeyEnum.PROMETHEUS_KEY,
-            value=PROMETHEUS_KEY,
-            label='prometheus_key',
-            placeholder='prometheus_key'
-        )
-        app.config[ConfigKeyEnum.PROMETHEUS_KEY] = PROMETHEUS_KEY
+    pass

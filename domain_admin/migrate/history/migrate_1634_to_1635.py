@@ -18,22 +18,4 @@ def execute_migrate():
     版本升级 1.6.34 => 1.6.35
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        # directory_type
-        migrator.add_column(
-            table=IssueCertificateModel._meta.table_name,
-            column_name=IssueCertificateModel.directory_type.name,
-            field=IssueCertificateModel.directory_type
-        ),
-
-        # key_type
-        migrator.add_column(
-            table=IssueCertificateModel._meta.table_name,
-            column_name=IssueCertificateModel.key_type.name,
-            field=IssueCertificateModel.key_type
-        ),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

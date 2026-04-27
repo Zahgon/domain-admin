@@ -18,28 +18,4 @@ warnings.filterwarnings(action="ignore")
 
 
 def init_log():
-    apscheduler_logger = logging.getLogger('apscheduler')
-
-    # 单个日志文件最大为1M
-    handler = RotatingFileHandler(
-        filename=resolve_log_file("apscheduler.log"),
-        maxBytes=1024 * 1024 * 1,
-        backupCount=1,
-        encoding='utf-8'
-    )
-
-    # 设置日志格式
-    formatter = logging.Formatter(
-        fmt='%(asctime)s [%(levelname)s]: %(message)s',
-        datefmt='%Y-%m-%d %H:%M:%S')
-    handler.setFormatter(formatter)
-
-    apscheduler_logger.addHandler(handler)
-
-    apscheduler_logger.setLevel(logging.ERROR)
-
-    # development
-    if APP_MODE == 'development':
-        apscheduler_logger.setLevel(logging.DEBUG)
-        stream_handler = logging.StreamHandler()
-        apscheduler_logger.addHandler(stream_handler)
+    pass

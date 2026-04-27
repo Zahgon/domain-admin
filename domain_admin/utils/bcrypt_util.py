@@ -12,9 +12,7 @@ def encode_password(password):
     :param password: str
     :return: str
     """
-    salt = bcrypt.gensalt()
-    hashed = bcrypt.hashpw(password.encode(), salt)
-    return hashed.decode()
+    pass
 
 
 def check_password(password, hashed_password):
@@ -24,7 +22,7 @@ def check_password(password, hashed_password):
     :param hashed_password: str
     :return: bool
     """
-    return bcrypt.checkpw(password.encode(), hashed_password.encode())
+    pass
 
 
 if __name__ == '__main__':

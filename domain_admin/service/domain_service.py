@@ -102,38 +102,7 @@ def get_cert_info(domain):
     :param domain: str
     :return:
     """
-    now = datetime.now()
-    info = {}
-    expire_days = 0
-    total_days = 0
-    connect_status = True
-
-    try:
-        info = cert_util.get_cert_info(domain)
-
-    except Exception:
-        logger.error(traceback.format_exc())
-        connect_status = False
-
-    start_date = info.get('start_date')
-    expire_date = info.get('expire_date')
-
-    if start_date and expire_date:
-        start_time = datetime_util.parse_datetime(start_date)
-        expire_time = datetime_util.parse_datetime(expire_date)
-
-        expire_days = (expire_time - now).days
-        total_days = (expire_time - start_time).days
-
-    return {
-        'start_date': start_date,
-        'expire_date': expire_date,
-        'expire_days': expire_days,
-        'total_days': total_days,
-        'connect_status': connect_status,
-        # 'ip': info.get('ip', ''),
-        'info': info,
-    }
+    pass
 
 
 def update_all_domain_cert_info():

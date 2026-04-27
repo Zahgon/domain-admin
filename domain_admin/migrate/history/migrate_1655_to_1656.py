@@ -18,15 +18,4 @@ def execute_migrate():
     版本升级 v1.6.55 => v1.6.56
     :return:
     """
-
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            table=MonitorModel._meta.table_name,
-            column_name=MonitorModel.interval_unit.name,
-            field=MonitorModel.interval_unit
-        )
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

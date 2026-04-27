@@ -196,16 +196,7 @@ class IssueCertificateModel(BaseModel):
         pass
 
     def to_dict(self):
-        return model_to_dict(
-            self,
-            extra_attrs=[
-                'domains',
-                'create_time_label',
-                'update_time_label',
-                'can_auto_renew',
-                'domain_validation_urls'
-            ]
-        )
+        pass
 
     @property
     def deploy_params(self):

@@ -22,8 +22,4 @@ def execute_migrate():
     版本升级 1.6.47 => 1.6.48
     :return:
     """
-    UserModel.update(
-        role=RoleEnum.ADMIN
-    ).where(
-        UserModel.username == ADMIN_USERNAME
-    ).execute()
+    pass

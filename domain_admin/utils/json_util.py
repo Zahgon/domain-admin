@@ -31,7 +31,7 @@ def json_encode(data, default=default_json_encoder, **kwargs):
     :param kwargs:
     :return:
     """
-    return json.dumps(data, default=default, **kwargs)
+    pass
 
 
 def json_dump(obj):

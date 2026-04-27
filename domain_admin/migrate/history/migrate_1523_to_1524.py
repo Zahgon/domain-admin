@@ -18,14 +18,4 @@ def execute_migrate():
     版本升级 1.5.23 => 1.5.24
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            DomainModel._meta.table_name,
-            DomainModel.ssl_type.name,
-            DomainModel.ssl_type
-        ),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

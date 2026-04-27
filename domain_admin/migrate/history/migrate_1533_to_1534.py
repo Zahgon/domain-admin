@@ -19,14 +19,4 @@ def execute_migrate():
     版本升级 1.5.33 => 1.5.34
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            NotifyModel._meta.table_name,
-            NotifyModel.groups_raw.name,
-            NotifyModel.groups_raw
-        ),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

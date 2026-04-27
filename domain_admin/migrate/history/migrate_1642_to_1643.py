@@ -18,15 +18,4 @@ def execute_migrate():
     版本升级 1.6.42 => 1.6.43
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        # deploy_params_raw
-        migrator.add_column(
-            table=IssueCertificateModel._meta.table_name,
-            column_name=IssueCertificateModel.deploy_params_raw.name,
-            field=IssueCertificateModel.deploy_params_raw
-        )
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

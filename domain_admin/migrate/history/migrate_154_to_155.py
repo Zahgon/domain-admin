@@ -19,14 +19,4 @@ def execute_migrate():
     版本升级 1.5.4 => 1.5.5
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        # add role
-        migrator.add_column(
-            UserModel._meta.table_name,
-            UserModel.role.name,
-            UserModel.role),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

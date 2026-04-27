@@ -17,10 +17,4 @@ def execute_migrate():
     版本升级 1.0.2 => 1.0.3
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(DomainModel._meta.table_name, DomainModel.is_monitor.name, DomainModel.is_monitor),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

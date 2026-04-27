@@ -58,17 +58,4 @@ def init_database():
     初始化数据表
     :return:
     """
-    base_model.db.connect()
-
-    db_tables = base_model.db.get_tables()
-
-    for model, init_func in tables:
-        # if not model.table_exists():
-        if model._meta.table_name not in db_tables:
-            logger.info('create table: %s', model._meta.table_name)
-            model.create_table()
-
-            if init_func:
-                init_func()
-
-    base_model.db.close()
+    pass

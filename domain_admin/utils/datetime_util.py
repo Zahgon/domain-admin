@@ -37,7 +37,7 @@ def get_timestamp(datetime_obj):
     :param datetime_obj:
     :return: int
     """
-    return int(time.mktime(datetime_obj.timetuple()))
+    pass
 
 
 def get_timestamp_with_microsecond(datetime_obj):
@@ -52,7 +52,7 @@ def get_timestamp_with_microsecond(datetime_obj):
 
 
 def get_datetime():
-    return datetime.now().strftime(DATETIME_FORMAT)
+    pass
 
 
 def get_datetime_with_microsecond():
@@ -60,7 +60,7 @@ def get_datetime_with_microsecond():
 
 
 def parse_datetime(datetime_str):
-    return datetime.strptime(datetime_str, DATETIME_FORMAT)
+    pass
 
 
 def get_date():
@@ -124,12 +124,7 @@ def get_diff_time(start_date, end_date):
     :param end_date:
     :return:
     """
-    if start_date and end_date \
-            and isinstance(start_date, datetime) \
-            and isinstance(end_date, datetime):
-        return get_timestamp(end_date) - get_timestamp(start_date)
-    else:
-        return 0
+    pass
 
 
 def get_diff_time_with_microsecond(start_date, end_date):
@@ -149,4 +144,4 @@ def is_less_than(source_date, target_date):
 
 def is_greater_than(source_date, target_date):
     # source_date - target_date > 0
-    return get_diff_time(target_date, source_date) > 0
+    pass

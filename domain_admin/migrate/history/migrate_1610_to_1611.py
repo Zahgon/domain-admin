@@ -21,15 +21,4 @@ def execute_migrate():
     版本升级 1.6.10 => 1.6.11
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        # version
-        migrator.add_column(
-            table=MonitorModel._meta.table_name,
-            column_name=MonitorModel.version.name,
-            field=MonitorModel.version
-        )
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

@@ -18,11 +18,7 @@ class ICPItem(object):
     icp = ''
 
     def to_dict(self):
-        return {
-            'domain': self.domain,
-            'name': self.name,
-            'icp': self.icp,
-        }
+        pass
 
     def __str__(self):
         return '<ICPItem>: ' + json.dumps(self.to_dict(), ensure_ascii=False)

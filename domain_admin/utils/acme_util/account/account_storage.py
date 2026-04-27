@@ -29,7 +29,7 @@ class AccountStorage(metaclass=ABCMeta):
         :rtype: list
 
         """
-        raise NotImplementedError()
+        pass
 
     @abstractmethod
     def load(self, account_id: str) -> 'Account':  # pragma: no cover
@@ -42,7 +42,7 @@ class AccountStorage(metaclass=ABCMeta):
         :rtype: .Account
 
         """
-        raise NotImplementedError()
+        pass
 
     @abstractmethod
     def save(self, account: 'Account', client: ClientV2) -> None:  # pragma: no cover
@@ -51,7 +51,7 @@ class AccountStorage(metaclass=ABCMeta):
         :raises .AccountStorageError: if account could not be saved
 
         """
-        raise NotImplementedError()
+        pass
 
 
 class AccountMemoryStorage(AccountStorage):
@@ -64,9 +64,7 @@ class AccountMemoryStorage(AccountStorage):
         pass
 
     def save(self, account: Account, client: ClientV2) -> None:
-        if account.id in self.accounts:
-            logger.debug("Overwriting account: %s", account.id)
-        self.accounts[account.id] = account
+        pass
 
     def load(self, account_id: str) -> Account:
         pass
@@ -84,23 +82,22 @@ class AccountFileStorage(AccountStorage):
         os.makedirs(config.accounts_dir)
 
     def _account_dir_path(self, account_id: str) -> str:
-        return self._account_dir_path_for_server_path(account_id, self.config.server_path)
+        pass
 
     def _account_dir_path_for_server_path(self, account_id: str, server_path: str) -> str:
-        accounts_dir = self.config.accounts_dir_for_server_path(server_path)
-        return os.path.join(accounts_dir, account_id)
+        pass
 
     @classmethod
     def _regr_path(cls, account_dir_path: str) -> str:
-        return os.path.join(account_dir_path, "regr.json")
+        pass
 
     @classmethod
     def _key_path(cls, account_dir_path: str) -> str:
-        return os.path.join(account_dir_path, "private_key.json")
+        pass
 
     @classmethod
     def _metadata_path(cls, account_dir_path: str) -> str:
-        return os.path.join(account_dir_path, "meta.json")
+        pass
 
     def _find_all_for_server_path(self, server_path: str) -> List[Account]:
         pass
@@ -128,13 +125,7 @@ class AccountFileStorage(AccountStorage):
         :param ClientV2 client: ACME client associated to the account
 
         """
-        try:
-            dir_path = self._prepare(account)
-            self._create(account, dir_path)
-            self._update_meta(account, dir_path)
-            self._update_regr(account, dir_path)
-        except IOError as error:
-            raise errors.AccountStorageError(error)
+        pass
 
     def update_regr(self, account: Account) -> None:
         """Update the registration resource.
@@ -158,25 +149,13 @@ class AccountFileStorage(AccountStorage):
         :param account_id: id of account which should be deleted
 
         """
-        account_dir_path = self._account_dir_path(account_id)
-        if not os.path.isdir(account_dir_path):
-            raise errors.AccountNotFound(f"Account at {account_dir_path} does not exist")
-        # Step 1: Delete account specific links and the directory
-        self._delete_account_dir_for_server_path(account_id, self.config.server_path)
-
-        # Step 2: Remove any accounts links and directories that are now empty
-        if not os.listdir(self.config.accounts_dir):
-            self._delete_accounts_dir_for_server_path(self.config.server_path)
+        pass
 
     def _delete_account_dir_for_server_path(self, account_id: str, server_path: str) -> None:
-        link_func = functools.partial(self._account_dir_path_for_server_path, account_id)
-        nonsymlinked_dir = self._delete_links_and_find_target_dir(server_path, link_func)
-        shutil.rmtree(nonsymlinked_dir)
+        pass
 
     def _delete_accounts_dir_for_server_path(self, server_path: str) -> None:
-        link_func = self.config.accounts_dir_for_server_path
-        nonsymlinked_dir = self._delete_links_and_find_target_dir(server_path, link_func)
-        os.rmdir(nonsymlinked_dir)
+        pass
 
     def _delete_links_and_find_target_dir(self, server_path: str,
                                           link_func: Callable[[str], str]) -> str:
@@ -190,50 +169,16 @@ class AccountFileStorage(AccountStorage):
         :rtype: str
 
         """
-        dir_path = link_func(server_path)
-
-        # does an appropriate directory link to me? if so, make sure that's gone
-        reused_servers = {}
-        for k, v in constants.LE_REUSE_SERVERS.items():
-            reused_servers[v] = k
-
-        # is there a next one up?
-        possible_next_link = True
-        while possible_next_link:
-            possible_next_link = False
-            if server_path in reused_servers:
-                next_server_path = reused_servers[server_path]
-                next_dir_path = link_func(next_server_path)
-                if os.path.islink(next_dir_path) and filesystem.readlink(next_dir_path) == dir_path:
-                    possible_next_link = True
-                    server_path = next_server_path
-                    dir_path = next_dir_path
-
-        # if there's not a next one up to delete, then delete me
-        # and whatever I link to
-        while os.path.islink(dir_path):
-            target = filesystem.readlink(dir_path)
-            os.unlink(dir_path)
-            dir_path = target
-
-        return dir_path
+        pass
 
     def _prepare(self, account: Account) -> str:
-        account_dir_path = self._account_dir_path(account.id)
-        util.make_or_verify_dir(account_dir_path, 0o700, self.config.strict_permissions)
-        return account_dir_path
+        pass
 
     def _create(self, account: Account, dir_path: str) -> None:
-        with util.safe_open(self._key_path(dir_path), "w", chmod=0o400) as key_file:
-            key_file.write(account.key.json_dumps())
+        pass
 
     def _update_regr(self, account: Account, dir_path: str) -> None:
-        with open(self._regr_path(dir_path), "w") as regr_file:
-            regr = messages.RegistrationResource(
-                body={},
-                uri=account.regr.uri)
-            regr_file.write(regr.json_dumps())
+        pass
 
     def _update_meta(self, account: Account, dir_path: str) -> None:
-        with open(self._metadata_path(dir_path), "w") as metadata_file:
-            metadata_file.write(account.meta.json_dumps())
+        pass

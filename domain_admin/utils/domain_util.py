@@ -43,11 +43,7 @@ def parse_domain(domain):
     :param domain: str
     :return: str / None
     """
-    ret = re.match('((http(s)?:)?//)?(?P<domain>[\\w\\._:-]+)/?.*?', domain)
-    if ret:
-        return ret.groupdict().get("domain")
-    else:
-        return None
+    pass
 
 
 def parse_domain_from_csv_file(filename):
@@ -88,7 +84,7 @@ def extract_domain(domain):
     :param domain: str
     :return: ExtractResult
     """
-    return tldextract.extract(domain)
+    pass
 
 
 def get_root_domain(domain):
@@ -97,8 +93,7 @@ def get_root_domain(domain):
     :param domain: str
     :return: str
     """
-    extract_result = extract_domain(domain)
-    return extract_result.registered_domain
+    pass
     # return '.'.join([extract_result.domain, extract_result.suffix])
 
 
@@ -117,7 +112,7 @@ def is_ipv4(ip):
     :param ip:
     :return: bool
     """
-    return looks_like_ip(ip)
+    pass
 
     # if re.match("(\d+\.){3}\d+", ip):
     #     return True
@@ -131,7 +126,7 @@ def encode_hostname(hostname):
     :param hostname: str 中文域名
     :return: str
     """
-    return hostname.encode('idna').decode('ascii')
+    pass
 
 
 def verify_cert_common_name(common_name, domain):

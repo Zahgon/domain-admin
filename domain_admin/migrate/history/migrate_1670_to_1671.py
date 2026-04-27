@@ -19,15 +19,4 @@ def execute_migrate():
     版本升级 v1.6.70 => v1.6.71
     :return:
     """
-
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(
-            table=AsyncTaskModel._meta.table_name,
-            column_name=AsyncTaskModel.params.name,
-            field=AsyncTaskModel.params
-        )
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

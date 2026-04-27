@@ -17,11 +17,4 @@ def execute_migrate():
     版本升级 1.4.22 => 1.4.23
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        # remove index NotifyModel again
-        migrator.drop_index(NotifyModel._meta.table_name, 'notifymodel_user_id_type_id'),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

@@ -19,15 +19,4 @@ def execute_migrate():
     版本升级 1.6.46 => 1.6.47
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        # user_id
-        migrator.add_column(
-            table=TagModel._meta.table_name,
-            column_name=TagModel.user_id.name,
-            field=TagModel.user_id
-        )
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

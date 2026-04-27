@@ -19,11 +19,7 @@ def get_random_secret():
     获取随机 secret key
     :return: str
     """
-    if secrets:
-        return secrets.token_hex()
-    else:
-        # 生成32位随机字符 编码为base64
-        return base64.b64encode(os.urandom(32)).decode()
+    pass
 
 
 def get_random_password(size=6):

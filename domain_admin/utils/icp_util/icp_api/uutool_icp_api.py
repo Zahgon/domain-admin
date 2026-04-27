@@ -30,27 +30,7 @@ def get_icp_from_uutool(domain):
 
 
     """
-    url = 'https://api.uutool.cn/beian/icp/'
-
-    data = {
-        "domain": domain
-    }
-
-    # 发送GET请求
-    response = requests.post(url, data=data)
-    # print(response.text)
-
-    res = response.json()
-    if res.get('status') != 1:
-        raise Exception(res.get('error'))
-
-    data = res.get('data')
-
-    item = ICPItem()
-    item.name = data.get('icp_org')
-    item.icp = data.get('icp_no')
-
-    return item
+    pass
 
 
 if __name__ == '__main__':

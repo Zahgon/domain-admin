@@ -14,18 +14,14 @@ class ApiResult(object):
 
     @classmethod
     def success(cls, data=None, msg='success', code=0):
-        return cls(data, msg, code)
+        pass
 
     @classmethod
     def error(cls, data=None, msg='error', code=-1):
-        return cls(data, msg, code)
+        pass
 
     def to_dict(self):
-        return {
-            'data': self.data,
-            'code': self.code,
-            'msg': self.msg
-        }
+        pass
 
     def to_json(self):
-        return json_util.json_encode(self.to_dict())
+        pass

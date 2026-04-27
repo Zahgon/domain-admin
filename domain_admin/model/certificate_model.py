@@ -84,16 +84,4 @@ class CertificateModel(BaseModel):
         pass
 
     def to_dict(self):
-        data = model_to_dict(
-            model=self,
-            extra_attrs=[
-                'create_time_label',
-                'update_time_label',
-                'real_time_expire_days',
-                'start_date',
-                'expire_date',
-                'certificate_id',
-            ]
-        )
-
-        return data
+        pass

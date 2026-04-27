@@ -11,5 +11,4 @@ from domain_admin.utils import wechat_util
 
 @auth_service.permission(role=RoleEnum.USER)
 def validate_url_for_wechat():
-    url = request.json['url']
-    return wechat_util.validate_url_for_wechat(url)
+    pass

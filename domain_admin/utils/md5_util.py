@@ -13,4 +13,4 @@ def md5(msg):
     :param msg:
     :return: str
     """
-    return hashlib.md5(msg.encode("utf-8")).hexdigest()
+    pass

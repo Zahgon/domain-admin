@@ -35,21 +35,7 @@ def get_icp_from_vvhan(domain):
       "success": true
     }
     """
-    url = 'https://api.vvhan.com/api/icp'
-    params = {
-        'url': domain
-    }
-    res = requests.get(url, params)
-
-    logger.debug(res.text)
-
-    info = res.json().get('info')
-
-    item = ICPItem()
-    item.name = info.get('name', '')
-    item.icp = info.get('icp', '')
-
-    return item
+    pass
 
 
 if __name__ == '__main__':

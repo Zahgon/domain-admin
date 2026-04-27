@@ -41,39 +41,7 @@ def get_icp_from_qq(domain):
         "reCode": 0
     })
     """
-    url = 'https://cgi.urlsec.qq.com/index.php'
-
-    params = {
-        'm': 'check',
-        'a': 'check',
-        'url': domain
-    }
-
-    headers = {
-        'Referer': 'https://guanjia.qq.com'
-    }
-
-    res = requests.get(url, params, headers=headers)
-
-    logger.debug(res.text)
-
-    ret = re.match("\((?P<data>.*)\)", res.text)
-
-    if ret:
-        data = ret.groupdict().get('data')
-        data = json.loads(data)
-
-        code = data.get('reCode')
-
-        if code != 0:
-            raise Exception(data.get('data'))
-
-        results = data.get('data').get('results')
-
-        item = ICPItem()
-        item.name = results.get('Orgnization', '')
-        item.icp = results.get('ICPSerial', '')
-        return item
+    pass
 
 
 if __name__ == '__main__':

@@ -77,44 +77,7 @@ def init_app(flask_app):
     :param flask_app:
     :return:
     """
-    logger.info('init_app')
-
-    # 设置 SECRET_KEY（必须在注册路由之前设置，因为 OIDC 需要使用 session）
-    from domain_admin.config import SECRET_KEY
-    flask_app.config['SECRET_KEY'] = SECRET_KEY
-
-    # 注册路由
-    register.register_app_routers(flask_app, api_map.routes)
-
-    # 全局异常捕获，也相当于一个视图函数
-    flask_app.register_error_handler(Exception, handler.error_handler)
-
-    flask_app.wsgi_app = ProxyFix(flask_app.wsgi_app)
-
-    # 允许跨域
-    CORS(flask_app, supports_credentials=True)
-
-    # 初始化数据库
-    init_database()
-
-    # fixed: peewee.OperationalError: no such table: tb_version
-    # ref: https://github.com/coleifer/peewee/issues/2095
-    # 初始化完数据库和表之后等待写入完成
-    # time.sleep(0.01)
-
-    # 版本自动升级
-    version_service.update_version()
-
-    if APP_MODE == 'production':
-        # 启动定时器
-        scheduler_service.init_scheduler()
-
-    # 初始化全局常量配置
-    system_service.init_system_config(flask_app)
-
-    # 初始化 OIDC 单点登录
-    from domain_admin.service import oidc_service
-    oidc_service.init_oidc(flask_app)
+    pass
 
     # 尝试更新whois_servers文件
     # try:

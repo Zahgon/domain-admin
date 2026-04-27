@@ -19,12 +19,4 @@ def execute_migrate():
     版本升级 1.2.12 => 1.2.13
     :return:
     """
-    migrator = migrate_common.get_migrator(db)
-
-    migrate_rows = [
-        migrator.add_column(DomainModel._meta.table_name, DomainModel.domain_auto_update.name, DomainModel.domain_auto_update),
-        migrator.add_column(DomainModel._meta.table_name, DomainModel.auto_update.name, DomainModel.auto_update),
-        migrator.add_column(DomainModel._meta.table_name, DomainModel.ip_auto_update.name, DomainModel.ip_auto_update),
-    ]
-
-    migrate_common.try_execute_migrate(migrate_rows)
+    pass

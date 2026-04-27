@@ -186,20 +186,7 @@ def get_icp():
     """
     查询icp信息
     """
-    domain = request.json['domain']
-
-    # 解析域名
-    resolve_domain = domain_util.parse_domain(domain)
-
-    item = domain_icp_service.get_domain_icp(resolve_domain)
-
-    if not item:
-        raise AppException('没有查到icp信息')
-
-    res = item.to_dict()
-    res['resolve_domain'] = resolve_domain
-
-    return res
+    pass
 
 
 @auth_service.permission(role=RoleEnum.USER)

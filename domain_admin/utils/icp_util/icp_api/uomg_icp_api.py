@@ -24,26 +24,7 @@ def get_icp_from_uomg(domain):
         "icp": "未备案"
     }
     """
-    url = 'https://api.uomg.com/api/icp'
-
-    data = {
-        "domain": domain
-    }
-
-    # 发送GET请求
-    response = requests.get(url, params=data, timeout=5)
-    print(response.text)
-    res = response.json()
-    if res.get('icp') == '未备案':
-        raise Exception('未备案')
-
-    data = res
-
-    item = ICPItem()
-    item.name = data.get('')
-    item.icp = data.get('icp')
-
-    return item
+    pass
 
 
 if __name__ == '__main__':

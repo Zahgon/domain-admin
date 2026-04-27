@@ -17,19 +17,7 @@ def get_ip_info(ip):
     :param ip: str
     :return:
     """
-
-    url = 'http://ip.taobao.com/outGetIpInfo'
-
-    params = {
-        'ip': ip,
-        'accessKey': 'alibaba-inc'
-    }
-    res = requests.get(url, params)
-
-    if not res.ok:
-        res.raise_for_status()
-
-    return res.json().get('data')
+    pass
 
 
 def get_domain_ip(domain):

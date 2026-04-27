@@ -25,20 +25,7 @@ scheduler = BackgroundScheduler(job_defaults=scheduler_config.JOB_DEFAULTS)
 
 
 def init_scheduler():
-    scheduler_log.init_log()
-
-    scheduler.start()
-
-    # 监测任务
-    update_monitor_task(datetime.now())
-
-    # 证书监测任务
-    scheduler_cron = system_service.get_config(ConfigKeyEnum.SCHEDULER_CRON)
-
-    if not scheduler_cron:
-        return
-
-    update_job(scheduler_cron)
+    pass
 
 
 def update_job(cron_exp):
@@ -46,19 +33,7 @@ def update_job(cron_exp):
 
     # cron 定时任务
     # Bugfix: 用户输入的cron表达式有多余的空格
-    minute, hour, day, month, day_of_week = cron_exp.split()
-
-    scheduler.add_job(
-        func=run_task,
-        trigger='cron',
-        minute=minute,
-        hour=hour,
-        day=day,
-        month=month,
-        day_of_week=scheduler_util.crontab_compatible_weekday(day_of_week),
-        id=scheduler_config.TASK_JOB_ID,
-        replace_existing=True
-    )
+    pass
 
 
 def run_one_monitor_task(monitor_row):
@@ -66,18 +41,7 @@ def run_one_monitor_task(monitor_row):
 
 
 def update_monitor_task(next_run_time):
-    monitor_job = scheduler.get_job(scheduler_config.MONITOR_TASK_JOB_ID)
-
-    # 如果下次运行时间比唤起时间早，就替换唤起时间
-    if monitor_job and datetime_util.is_greater_than(next_run_time, monitor_job.next_run_time):
-        return
-
-    scheduler.add_job(
-        func=run_monitor_task,
-        next_run_time=next_run_time,
-        id=scheduler_config.MONITOR_TASK_JOB_ID,
-        replace_existing=True
-    )
+    pass
 
 
 def get_monitor_task_next_run_time():
